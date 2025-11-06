@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Car } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -34,6 +35,7 @@ export function Footer() {
             <Link href="#" className="hover:text-primary transition-colors">Careers</Link>
             <Link href="#" className="hover:text-primary transition-colors">Privacy Policy</Link>
             <Link href="#" className="hover:text-primary transition-colors">Terms of Service</Link>
+            <Link href="/seed-data" className="text-blue-500 hover:text-blue-700 transition-colors">Seed Data</Link>
           </nav>
         </div>
         <div>
