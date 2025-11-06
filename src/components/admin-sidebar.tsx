@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -35,15 +36,17 @@ import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { useUser } from '@/firebase';
 
 export function AdminSidebar() {
   const pathname = usePathname();
+  const { user } = useUser();
 
   const navLinks = [
     { href: '/admin/cars', label: 'Cars', icon: Car },
-    { href: '/admin/orders', label: 'Orders', icon: ShoppingCart, count: 6 },
-    { href: '/admin/customers', label: 'Customers', icon: Users },
-    { href: '/admin/analytics', label: 'Analytics', icon: LineChart },
+    { href: '/admin/orders', label: 'Orders', icon: ShoppingCart },
+    // { href: '/admin/customers', label: 'Customers', icon: Users },
+    // { href: '/admin/analytics', label: 'Analytics', icon: LineChart },
   ];
 
   return (
@@ -159,16 +162,7 @@ export function AdminSidebar() {
           </SheetContent>
         </Sheet>
         <div className="w-full flex-1">
-          <form>
-            <div className="relative">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input
-                type="search"
-                placeholder="Search products..."
-                className="w-full appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
-              />
-            </div>
-          </form>
+          {/* Search can be added back if needed */}
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -178,7 +172,7 @@ export function AdminSidebar() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>{user ? user.email : 'My Account'}</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuItem>Support</DropdownMenuItem>
@@ -190,3 +184,5 @@ export function AdminSidebar() {
     </>
   );
 }
+
+    

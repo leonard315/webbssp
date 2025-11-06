@@ -11,7 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { Menu, Car, Shield, LogOut, ShoppingCart, Badge as BadgeIcon } from 'lucide-react';
+import { Menu, Car, Shield, LogOut, ShoppingCart, CircleUser } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth, useUser, useCollection, useFirestore } from '@/firebase';
@@ -25,6 +25,15 @@ import { collection } from 'firebase/firestore';
 import { Badge } from '@/components/ui/badge';
 import { ClientOnly } from './client-only';
 import { useToast } from '@/hooks/use-toast';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -162,18 +171,35 @@ export function Header() {
                   </Link>
                 </Button>
                 {user ? (
-                  <div className="flex items-center gap-4">
-                    <Button variant="ghost" asChild>
-                      <Link href="/admin">
-                        <Shield className="mr-2 h-4 w-4" />
-                        Admin
-                      </Link>
-                    </Button>
-                    <Button variant="outline" onClick={handleSignOut}>
-                      <LogOut className="mr-2 h-4 w-4" />
-                      Sign Out
-                    </Button>
-                  </div>
+                   <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="secondary" size="icon" className="rounded-full">
+                        <CircleUser className="h-5 w-5" />
+                        <span className="sr-only">Toggle user menu</span>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                       <DropdownMenuItem asChild>
+                          <Link href="/admin">
+                            <Shield className="mr-2 h-4 w-4" />
+                            Admin
+                          </Link>
+                       </DropdownMenuItem>
+                       <DropdownMenuItem asChild>
+                          <Link href="/admin/orders">
+                            <ShoppingCart className="mr-2 h-4 w-4" />
+                            My Orders
+                          </Link>
+                       </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={handleSignOut}>
+                        <LogOut className="mr-2 h-4 w-4" />
+                        <span>Sign out</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 ) : (
                   <div className='hidden md:flex items-center gap-4'>
                     <Sheet
@@ -181,7 +207,10 @@ export function Header() {
                       onOpenChange={setIsSignInSheetOpen}
                     >
                       <SheetTrigger asChild>
-                        <Button variant="outline">Sign In</Button>
+                        <Button variant="ghost" size="icon" className="rounded-full">
+                            <CircleUser className="h-5 w-5" />
+                            <span className="sr-only">Toggle user menu</span>
+                        </Button>
                       </SheetTrigger>
                       <SheetContent side="right">
                         <SheetHeader>
@@ -240,9 +269,7 @@ export function Header() {
                       open={isSignUpSheetOpen}
                       onOpenChange={setIsSignUpSheetOpen}
                     >
-                      <SheetTrigger asChild>
-                        <Button>Sign Up</Button>
-                      </SheetTrigger>
+                      {/* We don't render a trigger, it's opened from the sign in sheet */}
                       <SheetContent side="right">
                         <SheetHeader>
                           <SheetTitle>Create Account</SheetTitle>
@@ -392,3 +419,5 @@ export function Header() {
     </>
   );
 }
+
+    
