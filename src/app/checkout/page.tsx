@@ -193,7 +193,7 @@ export default function CheckoutPage() {
                                <Alert>
                                     <AlertTitle>GCash Details</AlertTitle>
                                     <AlertDescription className="flex flex-col sm:flex-row items-center gap-4 mt-2">
-                                        <Image src="/images/gcash-qr.png" alt="GCash QR Code" width={128} height={128} className="rounded-md" />
+                                        <Image src="https://s.yimg.com/zb/imgv1/fdf01399-282a-35f4-9488-09b69236ff0f/t_500x300" alt="GCash QR Code" width={128} height={128} className="rounded-md" />
                                         <div className="text-center sm:text-left">
                                             <p><strong>Name:</strong> Sportscar Hub</p>
                                             <p><strong>Number:</strong> 0917 123 4567</p>
@@ -257,5 +257,7 @@ export default function CheckoutPage() {
         </div>
     )
 }
+
+    
 
     
