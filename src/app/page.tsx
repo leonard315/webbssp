@@ -117,10 +117,12 @@ export default function Home() {
               <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                 Get a competitive offer for your current vehicle. It's fast, easy, and you can apply the value toward your new sportscar.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Input placeholder="Enter VIN or License Plate" className="max-w-xs"/>
-                <Button>Get My Offer</Button>
-              </div>
+              <ClientOnly>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Input placeholder="Enter VIN or License Plate" className="max-w-xs"/>
+                  <Button>Get My Offer</Button>
+                </div>
+              </ClientOnly>
             </div>
             <Image
               alt="Trade-in"
