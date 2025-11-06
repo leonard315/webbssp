@@ -23,8 +23,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
-      <body className="font-body antialiased flex flex-col min-h-screen bg-background text-foreground">
+    <html lang="en" className="h-full">
+      <body
+        className={`${inter.variable} font-body antialiased flex flex-col min-h-screen bg-background text-foreground`}
+      >
         <FirebaseClientProvider>
           <Header />
           <main className="flex-1">{children}</main>
