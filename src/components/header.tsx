@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,11 +19,12 @@ import {
   initiateEmailSignIn,
   initiateEmailSignUp,
 } from '@/firebase/non-blocking-login';
-import { signOut, onAuthStateChanged } from 'firebase/auth';
+import { signOut, onAuthStateChanged, User } from 'firebase/auth';
 import { useMemoFirebase } from '@/firebase/provider';
 import { collection } from 'firebase/firestore';
 import { Badge } from '@/components/ui/badge';
 import { ClientOnly } from './client-only';
+import { useToast } from '@/hooks/use-toast';
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -32,9 +33,24 @@ export function Header() {
   const auth = useAuth();
   const { user } = useUser();
   const firestore = useFirestore();
+  const { toast } = useToast();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  
+  const prevUserRef = useRef<User | null>(null);
+
+  useEffect(() => {
+    const wasJustLoggedIn = !prevUserRef.current && user;
+    if (wasJustLoggedIn) {
+      toast({
+        title: 'Welcome back to Sportscar Hub!',
+        description: 'You have successfully logged in.',
+      });
+    }
+    prevUserRef.current = user;
+  }, [user, toast]);
+
 
   const cartItemsCollection = useMemoFirebase(
     () => (user ? collection(firestore, `users/${user.uid}/cartItems`) : null),
@@ -45,7 +61,11 @@ export function Header() {
 
   const handleSignIn = () => {
     if (!email || !password) {
-      console.error('Email and password cannot be empty.');
+      toast({
+        title: 'Missing Information',
+        description: 'Email and password cannot be empty.',
+        variant: 'destructive',
+      });
       return;
     }
     initiateEmailSignIn(auth, email, password);
@@ -56,17 +76,31 @@ export function Header() {
 
   const handleSignUp = () => {
     if (!email || !password) {
-      console.error('Email and password cannot be empty for sign-up.');
+       toast({
+        title: 'Missing Information',
+        description: 'Email and password cannot be empty for sign-up.',
+        variant: 'destructive',
+      });
       return;
     }
     initiateEmailSignUp(auth, email, password);
     setIsSignUpSheetOpen(false);
     setEmail('');
     setPassword('');
+    toast({
+        title: 'Account Created Successfully!',
+        description: 'Please sign in with your new credentials.',
+    });
+    // Open the sign-in sheet after successful sign-up
+    setIsSignInSheetOpen(true);
   };
 
   const handleSignOut = () => {
     signOut(auth);
+    toast({
+        title: 'Signed Out',
+        description: 'You have been successfully logged out.',
+    })
   };
 
   const openSignUpSheet = () => {
