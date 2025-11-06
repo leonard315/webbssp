@@ -139,5 +139,33 @@ export const sampleCars = [
         engine: "3.8L Twin-Turbo V6",
         horsepower: 600,
         transmission: "6-Speed Dual-Clutch"
+    },
+    {
+        id: "1j2k3l4m-5n6o-7p8q-9r0s-1t2u3v4w5x6y",
+        make: "Ford",
+        model: "Shelby GT500",
+        year: 2022,
+        price: 85000,
+        mileage: 4000,
+        color: "Race Red",
+        imageUrl: "https://images.hgmsites.net/hug/2022-ford-mustang-shelby-gt500_100816999_h.jpg",
+        description: "The Ford Mustang Shelby GT500 is the most powerful street-legal Ford ever built. It's a track-ready beast with a supercharged V8 engine and an aggressive aerodynamic design.",
+        engine: "5.2L Supercharged V8",
+        horsepower: 760,
+        transmission: "7-Speed Dual-Clutch"
+    },
+    {
+        id: "2k3l4m5n-6o7p-8q9r-0s1t-2u3v4w5x6y7z",
+        make: "Toyota",
+        model: "GR Supra",
+        year: 2024,
+        price: 60000,
+        mileage: 800,
+        color: "Renaissance Red 2.0",
+        imageUrl: "https://www.toyota.com/imgix/responsive/images/gallery/2024/supra/supra-gallery-2024-21.png",
+        description: "The Toyota GR Supra is a thrilling sports car with a legendary name. Co-developed with BMW, it offers a potent turbocharged engine, rear-wheel-drive dynamics, and a striking design.",
+        engine: "3.0L Turbo I6",
+        horsepower: 382,
+        transmission: "8-Speed Automatic"
     }
 ];

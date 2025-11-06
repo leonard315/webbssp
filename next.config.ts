@@ -69,6 +69,18 @@ const nextConfig: NextConfig = {
         hostname: '4kwallpapers.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.hgmsites.net',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.toyota.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
