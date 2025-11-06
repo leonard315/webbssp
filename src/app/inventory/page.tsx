@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -97,7 +98,7 @@ export default function InventoryPage() {
     if (isUserLoading) return;
     if (!user) {
       toast({
-        title: 'Please Sign In',
+        title: 'Please sign in',
         description: 'You need to be signed in to add items to your cart.',
         variant: 'destructive',
       });
