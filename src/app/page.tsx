@@ -15,25 +15,25 @@ export default function Home() {
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
                   <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none text-primary">
-                    Build Your Next Idea Faster
+                    Find Your Dream Sportscar
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    A beautifully designed, production-ready landing page for your next project.
+                    Discover the best sportscars on the market. Unrivaled performance, breathtaking design.
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
                   <Button asChild size="lg">
-                    <Link href="#">Get Started</Link>
+                    <Link href="#">Explore Now</Link>
                   </Button>
                 </div>
               </div>
               <Image
-                alt="Hero"
+                alt="Sportscar"
                 className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
                 height="400"
-                src="https://picsum.photos/seed/1/600/400"
+                src="https://picsum.photos/seed/4/600/400"
                 width="600"
-                data-ai-hint="abstract splash"
+                data-ai-hint="sportscar side"
               />
             </div>
           </div>
@@ -43,14 +43,13 @@ export default function Home() {
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
                 <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">
-                  Key Features
+                  Featured Models
                 </div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  Everything You Need to Get Started
+                  Engineered for Performance
                 </h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  This starter comes with a set of features to help you get your project off the
-                  ground.
+                  Explore our curated selection of high-performance sportscars, where cutting-edge technology meets pure driving pleasure.
                 </p>
               </div>
             </div>
@@ -70,7 +69,7 @@ export default function Home() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-muted-foreground">
-                      A short description of the feature that is highlighted in the card.
+                      Experience the pinnacle of automotive engineering and design.
                     </p>
                   </CardContent>
                 </Card>
@@ -82,15 +81,15 @@ export default function Home() {
           <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
             <div className="space-y-3">
               <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight">
-                Ready to build something amazing?
+                Get Behind the Wheel
               </h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Get started with our starter kit and launch your next project in minutes.
+                Ready to experience the thrill? Sign up to receive exclusive offers and test drive opportunities.
               </p>
             </div>
             <div className="mx-auto w-full max-w-sm space-y-2">
               <Button asChild className="w-full">
-                <Link href="#">Sign Up for Free</Link>
+                <Link href="#">Sign Up Now</Link>
               </Button>
               <p className="text-xs text-muted-foreground">
                 By signing up, you agree to our{' '}
@@ -103,7 +102,7 @@ export default function Home() {
         </section>
       </main>
       <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
-        <p className="text-xs text-muted-foreground">&copy; 2024 Acme Inc. All rights reserved.</p>
+        <p className="text-xs text-muted-foreground">&copy; 2024 Sportscar Hub. All rights reserved.</p>
         <nav className="sm:ml-auto flex gap-4 sm:gap-6">
           <Link className="text-xs hover:underline underline-offset-4" href="#">
             Terms of Service

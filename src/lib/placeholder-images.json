@@ -2,21 +2,21 @@
   "placeholderImages": [
     {
       "id": "1",
-      "description": "Modern Architecture",
-      "imageUrl": "https://images.unsplash.com/photo-1518436127045-3367819540bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzYyMzExNTU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "modern architecture"
+      "description": "Sleek Aerodynamics",
+      "imageUrl": "https://images.unsplash.com/photo-1636923980206-55957b6e4b3c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzcG9ydHNjYXIlMjBmcm9udHxlbnwwfHx8fDE3NjI0NDMwMjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sportscar front"
     },
     {
       "id": "2",
-      "description": "Vibrant Cityscape",
-      "imageUrl": "https://images.unsplash.com/photo-1687585612462-cb26cc62ca9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2l0eXNjYXBlJTIwbmlnaHR8ZW58MHx8fHwxNzYyMzA3NTA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cityscape night"
+      "description": "Powerful Engines",
+      "imageUrl": "https://images.unsplash.com/photo-1505635374747-431af16edaf2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXIlMjBlbmdpbmV8ZW58MHx8fHwxNzYyNDM0MzcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car engine"
     },
     {
       "id": "3",
-      "description": "Minimalist Interior",
-      "imageUrl": "https://images.unsplash.com/photo-1705321963943-de94bb3f0dd3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtaW5pbWFsaXN0JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzYyMzUwMzIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "minimalist interior"
+      "description": "Luxury Cockpit",
+      "imageUrl": "https://images.unsplash.com/photo-1549064233-945d7063292f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXIlMjBpbnRlcmlvcnxlbnwwfHx8fDE3NjIzODM1MTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car interior"
     }
   ]
 }
