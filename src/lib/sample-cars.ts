@@ -1,9 +1,7 @@
 
-import { v4 as uuidv4 } from 'uuid';
-
 export const sampleCars = [
     {
-        id: uuidv4(),
+        id: "1e8a8b1a-4b3b-4c8d-9d4a-3a1b2c3d4e5f",
         make: "Porsche",
         model: "911 GT3",
         year: 2023,
@@ -17,7 +15,7 @@ export const sampleCars = [
         transmission: "PDK or Manual"
     },
     {
-        id: uuidv4(),
+        id: "2a3b4c5d-6e7f-8g9h-0i1j-2k3l4m5n6o7p",
         make: "Ferrari",
         model: "F8 Tributo",
         year: 2022,
@@ -31,7 +29,7 @@ export const sampleCars = [
         transmission: "7-Speed Dual-Clutch"
     },
     {
-        id: uuidv4(),
+        id: "3b4c5d6e-7f8g-9h0i-1j2k-3l4m5n6o7p8q",
         make: "Lamborghini",
         model: "Huracan STO",
         year: 2023,
@@ -45,7 +43,7 @@ export const sampleCars = [
         transmission: "7-Speed Dual-Clutch"
     },
     {
-        id: uuidv4(),
+        id: "4c5d6e7f-8g9h-0i1j-2k3l-4m5n6o7p8q9r",
         make: "McLaren",
         model: "720S",
         year: 2021,
@@ -59,7 +57,7 @@ export const sampleCars = [
         transmission: "7-Speed Dual-Clutch"
     },
     {
-        id: uuidv4(),
+        id: "5d6e7f8g-9h0i-1j2k-3l4m-5n6o7p8q9r0s",
         make: "Aston Martin",
         model: "Vantage",
         year: 2024,
@@ -73,7 +71,7 @@ export const sampleCars = [
         transmission: "8-Speed Automatic"
     },
     {
-        id: uuidv4(),
+        id: "6e7f8g9h-0i1j-2k3l-4m5n-6o7p8q9r0s1t",
         make: "Audi",
         model: "R8",
         year: 2023,
