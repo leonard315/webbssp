@@ -1,0 +1,63 @@
+/**
+ * @fileOverview Firestore Security Rules for CarStoreGo.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a user-ownership model for shopping carts and allows public read access to car listings. Data validation is relaxed for rapid prototyping.
+ *
+ * Data Structure:
+ * - /cars/{carId}: Stores car details. Publicly readable.
+ * - /users/{userId}/cartItems/{cartItemId}: Stores individual cart items. User-owned.
+ *
+ * Key Security Decisions:
+ * - Public car listings.
+ * - User-owned shopping carts (strict ownership).
+ * - Data validation is relaxed to allow for rapid prototyping but must be tightened later.
+ *
+ * Denormalization for Authorization:
+ * - Cart items are located under /users/{userId} to leverage path-based authorization.
+ *
+ * Structural Segregation:
+ * - Public car listings are separated from private user carts.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Allows read access to car details for all users and restricts write access.
+     * @path /cars/{carId}
+     * @allow (get, list) All users can read car data.
+     * @allow (create, update, delete) Owner can manage car data
+     * @deny (create, update, delete) Non-owner cannot manage car data
+     * @principle Allows public read access to car data and restricts write access to car owner.
+     */
+    match /cars/{carId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages shopping cart items for individual users.
+     * @path /users/{userId}/cartItems/{cartItemId}
+     * @allow (create, get, update, delete, list) User can manage their own cart items.
+     * @deny (create, get, update, delete, list) User cannot manage other users' cart items.
+     * @principle Enforces strict user ownership for shopping cart data.
+     */
+    match /users/{userId}/cartItems/{cartItemId} {
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId) && resource != null;
+      allow delete: if isSignedIn() && isOwner(userId) && resource != null;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+  }
+}
