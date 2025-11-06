@@ -267,7 +267,6 @@ export default function CheckoutPage() {
                                     <p className="font-medium">{item.make} {item.model}</p>
                                     <p className="text-sm text-muted-foreground">${item.price.toLocaleString()}</p>
                                 </div>
-                                <p className="font-semibold">${item.price.toLocaleString()}</p>
                                 </div>
                             ))}
                                 <div className="border-t pt-4 mt-4 space-y-2">
