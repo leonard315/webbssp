@@ -1,19 +1,19 @@
+
 'use client';
 
 import Image from 'next/image';
-import { useCollection } from '@/firebase/firestore/use-collection';
-import { collection, doc, setDoc } from 'firebase/firestore';
-import { useAuth, useFirestore, useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { useMemoFirebase } from '@/firebase/provider';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { v4 as uuidv4 } from 'uuid';
 import { useRouter } from 'next/navigation';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Separator } from '@/components/ui/separator';
+import { useAuth, useFirestore, useUser } from '@/firebase';
+import { sampleCars } from '@/lib/sample-cars';
+import { collection } from 'firebase/firestore';
 
 type Car = {
   id: string;
@@ -74,37 +74,15 @@ function CarCard({ car, onAddToCart }: { car: Car, onAddToCart: (car: Car) => vo
   );
 }
 
-function CarCardSkeleton() {
-  return (
-    <Card className="flex flex-col">
-      <Skeleton className="rounded-t-lg w-full aspect-video" />
-      <CardContent className="p-6 flex-grow">
-        <Skeleton className="h-4 w-1/2 mb-2" />
-        <Skeleton className="h-7 w-3/4 mb-4" />
-        <Skeleton className="h-8 w-1/3 mb-6" />
-        <Separator className="my-4" />
-         <div className="grid grid-cols-3 gap-4 text-sm">
-            <div className="space-y-1"><Skeleton className="h-4 w-12 mx-auto"/><Skeleton className="h-5 w-16 mx-auto"/></div>
-            <div className="space-y-1"><Skeleton className="h-4 w-16 mx-auto"/><Skeleton className="h-5 w-12 mx-auto"/></div>
-            <div className="space-y-1"><Skeleton className="h-4 w-20 mx-auto"/><Skeleton className="h-5 w-16 mx-auto"/></div>
-        </div>
-      </CardContent>
-      <CardFooter className="p-6 pt-0">
-        <Skeleton className="h-10 w-full" />
-      </CardFooter>
-    </Card>
-  )
-}
-
 export default function InventoryPage() {
   const firestore = useFirestore();
-  const auth = useAuth();
   const { user, isUserLoading } = useUser();
   const { toast } = useToast();
   const router = useRouter();
 
-  const carsCollection = useMemoFirebase(() => collection(firestore, 'cars'), [firestore]);
-  const { data: cars, isLoading } = useCollection<Car>(carsCollection);
+  // Use the local sampleCars data instead of fetching from Firestore
+  const cars = sampleCars;
+  const isLoading = false; // Data is now local, so it's never loading
 
   const handleAddToCart = (car: Car) => {
     if (isUserLoading) return;
@@ -124,7 +102,12 @@ export default function InventoryPage() {
         id: cartItemId,
         carId: car.id,
         quantity: 1,
-        ...car // Storing car details directly in cart for easy display
+        // Storing car details directly in cart for easy display
+        make: car.make,
+        model: car.model,
+        year: car.year,
+        price: car.price,
+        imageUrl: car.imageUrl,
     };
     
     // Using non-blocking update
@@ -141,7 +124,6 @@ export default function InventoryPage() {
     });
   };
 
-
   return (
     <div className="container py-12">
       <div className="mb-8 text-center">
@@ -152,18 +134,11 @@ export default function InventoryPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-        {isLoading && Array.from({ length: 8 }).map((_, i) => <CarCardSkeleton key={i} />)}
-        {!isLoading && cars?.map((car) => (
+        {cars.map((car) => (
           <CarCard key={car.id} car={car} onAddToCart={handleAddToCart} />
         ))}
       </div>
       
-      { !isLoading && cars?.length === 0 && (
-        <div className="text-center py-16">
-            <h2 className="text-2xl font-semibold">Inventory Coming Soon</h2>
-            <p className="text-muted-foreground mt-2">We are currently updating our listings. Please check back shortly.</p>
-        </div>
-      )}
     </div>
   );
 }
