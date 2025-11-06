@@ -45,6 +45,12 @@ const nextConfig: NextConfig = {
         hostname: 'cdn.ferrari.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'ferrari-cdn.thron.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
