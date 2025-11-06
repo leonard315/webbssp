@@ -4,6 +4,7 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Sportscar Hub',
@@ -18,7 +19,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body
-        className={`font-sans antialiased flex flex-col min-h-screen bg-background text-foreground`}
+        className={cn(
+          'font-sans antialiased flex flex-col min-h-screen bg-background text-foreground'
+        )}
       >
         <FirebaseClientProvider>
           <Header />
