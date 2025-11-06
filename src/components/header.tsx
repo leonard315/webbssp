@@ -23,12 +23,12 @@ import { signOut, onAuthStateChanged } from 'firebase/auth';
 import { useMemoFirebase } from '@/firebase/provider';
 import { collection } from 'firebase/firestore';
 import { Badge } from '@/components/ui/badge';
+import { ClientOnly } from './client-only';
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSignInSheetOpen, setIsSignInSheetOpen] = useState(false);
   const [isSignUpSheetOpen, setIsSignUpSheetOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
   const auth = useAuth();
   const { user } = useUser();
   const firestore = useFirestore();
@@ -42,10 +42,6 @@ export function Header() {
   );
   const { data: cartItems } = useCollection(cartItemsCollection);
   const cartItemCount = cartItems?.length || 0;
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   const handleSignIn = () => {
     if (!email || !password) {
@@ -99,30 +95,31 @@ export function Header() {
             <span className="sr-only md:hidden">Sportscar Hub</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-            {navLinks.map((link) => (
-              (!link.requiresAuth || user) && (
-                <Link
-                  key={`${link.href}-${link.label}`}
-                  href={link.href}
-                  className="transition-colors hover:text-primary"
-                >
-                  {link.label}
-                </Link>
-              )
-            ))}
-          </nav>
+          {/* Nav and Auth section now wrapped in ClientOnly */}
+          <ClientOnly>
+            <div className="flex items-center gap-6">
+              {/* Desktop Navigation */}
+              <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+                {navLinks.map((link) => (
+                  (!link.requiresAuth || user) && (
+                    <Link
+                      key={`${link.href}-${link.label}`}
+                      href={link.href}
+                      className="transition-colors hover:text-primary"
+                    >
+                      {link.label}
+                    </Link>
+                  )
+                ))}
+              </nav>
 
-          {/* Auth buttons and Mobile Menu Trigger */}
-          <div className="flex items-center gap-4">
-             {isMounted && (
-               <>
+              {/* Auth buttons and Mobile Menu Trigger */}
+              <div className="flex items-center gap-4">
                 <Button variant="ghost" size="icon" asChild>
                   <Link href="/cart" aria-label="Shopping Cart">
                     <div className="relative">
                       <ShoppingCart className="h-5 w-5" />
-                       {cartItemCount > 0 && (
+                      {cartItemCount > 0 && (
                         <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">
                           {cartItemCount}
                         </Badge>
@@ -144,7 +141,7 @@ export function Header() {
                     </Button>
                   </div>
                 ) : (
-                  <>
+                  <div className='hidden md:flex items-center gap-4'>
                     <Sheet
                       open={isSignInSheetOpen}
                       onOpenChange={setIsSignInSheetOpen}
@@ -209,8 +206,8 @@ export function Header() {
                       open={isSignUpSheetOpen}
                       onOpenChange={setIsSignUpSheetOpen}
                     >
-                       <SheetTrigger asChild>
-                         <Button>Sign Up</Button>
+                      <SheetTrigger asChild>
+                        <Button>Sign Up</Button>
                       </SheetTrigger>
                       <SheetContent side="right">
                         <SheetHeader>
@@ -266,7 +263,7 @@ export function Header() {
                         </div>
                       </SheetContent>
                     </Sheet>
-                  </>
+                  </div>
                 )}
 
                 {/* Mobile Menu */}
@@ -293,16 +290,16 @@ export function Header() {
                         </Link>
                         <nav className="grid gap-4">
                           {navLinks.map((link) => (
-                             (!link.requiresAuth || user) && (
-                                <Link
+                            (!link.requiresAuth || user) && (
+                              <Link
                                 key={`${link.href}-${link.label}-mobile`}
                                 href={link.href}
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="text-lg font-medium transition-colors hover:text-primary"
-                                >
+                              >
                                 {link.label}
-                                </Link>
-                             )
+                              </Link>
+                            )
                           ))}
                         </nav>
                         {user ? (
@@ -353,9 +350,9 @@ export function Header() {
                     </SheetContent>
                   </Sheet>
                 </div>
-              </>
-            )}
-          </div>
+              </div>
+            </div>
+          </ClientOnly>
         </div>
       </header>
     </>
