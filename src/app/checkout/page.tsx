@@ -17,6 +17,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { CreditCard, Landmark, CircleDollarSign, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { ClientOnly } from '@/components/client-only';
 
 
 type CartItem = {
@@ -132,132 +133,130 @@ export default function CheckoutPage() {
 
     return (
         <div className="container py-12">
-            <h1 className="text-3xl font-bold mb-8">Checkout</h1>
-            <div className="grid md:grid-cols-3 gap-12 items-start">
-                <div className="md:col-span-2 space-y-8">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Payment Method</CardTitle>
-                             <CardDescription>Select how you'd like to pay for your new car.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             <RadioGroup value={selectedPaymentMethod} onValueChange={setSelectedPaymentMethod} className="grid md:grid-cols-2 gap-4">
-                                {paymentMethods.map((method) => (
-                                <Label key={method.id} htmlFor={method.id} className={cn("flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground cursor-pointer", {"border-primary": selectedPaymentMethod === method.id})}>
-                                     <RadioGroupItem value={method.id} id={method.id} className="sr-only" />
-                                     <method.icon className="mb-3 h-6 w-6" />
-                                     {method.title}
-                                </Label>
-                                ))}
-                            </RadioGroup>
-                        </CardContent>
-                    </Card>
-
-                    {selectedPaymentMethod === 'card' && (
+            <ClientOnly>
+                <h1 className="text-3xl font-bold mb-8">Checkout</h1>
+                <div className="grid md:grid-cols-3 gap-12 items-start">
+                    <div className="md:col-span-2 space-y-8">
                         <Card>
-                             <CardHeader>
-                                <CardTitle>Card Details</CardTitle>
+                            <CardHeader>
+                                <CardTitle>Payment Method</CardTitle>
+                                <CardDescription>Select how you'd like to pay for your new car.</CardDescription>
                             </CardHeader>
                             <CardContent>
-                                <div className="grid gap-4">
+                                <RadioGroup value={selectedPaymentMethod} onValueChange={setSelectedPaymentMethod} className="grid md:grid-cols-2 gap-4">
+                                    {paymentMethods.map((method) => (
+                                    <Label key={method.id} htmlFor={method.id} className={cn("flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground cursor-pointer", {"border-primary": selectedPaymentMethod === method.id})}>
+                                        <RadioGroupItem value={method.id} id={method.id} className="sr-only" />
+                                        <method.icon className="mb-3 h-6 w-6" />
+                                        {method.title}
+                                    </Label>
+                                    ))}
+                                </RadioGroup>
+                            </CardContent>
+                        </Card>
+
+                        {selectedPaymentMethod === 'card' && (
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>Card Details</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="grid gap-4">
+                                        <div className="space-y-2">
+                                            <Label htmlFor="card-number">Card Number</Label>
+                                            <Input id="card-number" placeholder="**** **** **** ****" />
+                                        </div>
+                                        <div className="grid grid-cols-3 gap-4">
+                                            <div className="space-y-2">
+                                                <Label htmlFor="expiry">Expiry</Label>
+                                                <Input id="expiry" placeholder="MM/YY" />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label htmlFor="cvc">CVC</Label>
+                                                <Input id="cvc" placeholder="123" />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label htmlFor="zip">ZIP</Label>
+                                                <Input id="zip" placeholder="10001" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        )}
+
+                        {selectedPaymentMethod === 'gcash' && (
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>GCash Payment</CardTitle>
+                                    <CardDescription>Scan the QR code or send payment to the number below.</CardDescription>
+                                </CardHeader>
+                                <CardContent className="space-y-6">
+                                <Alert>
+                                        <AlertTitle>GCash Details</AlertTitle>
+                                        <AlertDescription className="flex flex-col sm:flex-row items-center gap-4 mt-2">
+                                            <Image src="https://s.yimg.com/zb/imgv1/fdf01399-282a-35f4-9488-09b69236ff0f/t_500x300" alt="GCash QR Code" width={128} height={128} className="rounded-md" />
+                                            <div className="text-center sm:text-left">
+                                                <p><strong>Name:</strong> Sportscar Hub</p>
+                                                <p><strong>Number:</strong> 0917 123 4567</p>
+                                                <p className="font-bold text-lg mt-1">Amount: PHP {(cartTotal * 55).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
+                                                <p className="text-xs text-muted-foreground">(Assuming 1 USD = 55 PHP)</p>
+                                            </div>
+                                        </AlertDescription>
+                                    </Alert>
+
                                     <div className="space-y-2">
-                                        <Label htmlFor="card-number">Card Number</Label>
-                                        <Input id="card-number" placeholder="**** **** **** ****" />
+                                        <Label htmlFor="payment-proof" className="text-base font-semibold">Upload Proof of Payment</Label>
+                                        <Input id="payment-proof" type="file" accept="image/*" onChange={handleProofUpload} className="h-auto p-2" />
+                                        <p className="text-sm text-muted-foreground">Please upload a screenshot of your transaction receipt.</p>
                                     </div>
-                                    <div className="grid grid-cols-3 gap-4">
-                                        <div className="space-y-2">
-                                            <Label htmlFor="expiry">Expiry</Label>
-                                            <Input id="expiry" placeholder="MM/YY" />
-                                        </div>
-                                        <div className="space-y-2">
-                                            <Label htmlFor="cvc">CVC</Label>
-                                            <Input id="cvc" placeholder="123" />
-                                        </div>
-                                         <div className="space-y-2">
-                                            <Label htmlFor="zip">ZIP</Label>
-                                            <Input id="zip" placeholder="10001" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    )}
 
-                     {selectedPaymentMethod === 'gcash' && (
+                                    {paymentProofPreview && (
+                                        <div>
+                                            <h4 className="font-medium mb-2">Proof Preview:</h4>
+                                            <div className="relative border rounded-md p-2">
+                                                <Image src={paymentProofPreview} alt="Payment proof preview" width={200} height={400} className="rounded-md object-contain max-h-64 w-auto mx-auto" />
+                                            </div>
+                                        </div>
+                                    )}
+                                </CardContent>
+                            </Card>
+                        )}
+                    </div>
+                    <div className="md:col-span-1 space-y-8 sticky top-24">
                         <Card>
-                             <CardHeader>
-                                <CardTitle>GCash Payment</CardTitle>
-                                <CardDescription>Scan the QR code or send payment to the number below.</CardDescription>
+                            <CardHeader>
+                                <CardTitle>Order Summary</CardTitle>
                             </CardHeader>
-                            <CardContent className="space-y-6">
-                               <Alert>
-                                    <AlertTitle>GCash Details</AlertTitle>
-                                    <AlertDescription className="flex flex-col sm:flex-row items-center gap-4 mt-2">
-                                        <Image src="https://s.yimg.com/zb/imgv1/fdf01399-282a-35f4-9488-09b69236ff0f/t_500x300" alt="GCash QR Code" width={128} height={128} className="rounded-md" />
-                                        <div className="text-center sm:text-left">
-                                            <p><strong>Name:</strong> Sportscar Hub</p>
-                                            <p><strong>Number:</strong> 0917 123 4567</p>
-                                            <p className="font-bold text-lg mt-1">Amount: PHP {(cartTotal * 55).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
-                                            <p className="text-xs text-muted-foreground">(Assuming 1 USD = 55 PHP)</p>
-                                        </div>
-                                    </AlertDescription>
-                                </Alert>
-
-                                <div className="space-y-2">
-                                    <Label htmlFor="payment-proof" className="text-base font-semibold">Upload Proof of Payment</Label>
-                                     <Input id="payment-proof" type="file" accept="image/*" onChange={handleProofUpload} className="h-auto p-2" />
-                                     <p className="text-sm text-muted-foreground">Please upload a screenshot of your transaction receipt.</p>
+                            <CardContent className="space-y-4">
+                            {cartItems?.map(item => (
+                                <div key={item.id} className="flex items-center gap-4">
+                                <Image src={item.imageUrl} alt={item.make} width={80} height={60} className="rounded-md object-cover" />
+                                <div className="flex-1">
+                                    <p className="font-medium">{item.make} {item.model}</p>
+                                    <p className="text-sm text-muted-foreground">${item.price.toLocaleString()}</p>
                                 </div>
-
-                                 {paymentProofPreview && (
-                                    <div>
-                                        <h4 className="font-medium mb-2">Proof Preview:</h4>
-                                        <div className="relative border rounded-md p-2">
-                                            <Image src={paymentProofPreview} alt="Payment proof preview" width={200} height={400} className="rounded-md object-contain max-h-64 w-auto mx-auto" />
-                                        </div>
+                                <p className="font-semibold">${item.price.toLocaleString()}</p>
+                                </div>
+                            ))}
+                                <div className="border-t pt-4 mt-4 space-y-2">
+                                <div className="flex justify-between">
+                                        <span>Subtotal</span>
+                                        <span>${cartTotal.toLocaleString()}</span>
                                     </div>
-                                )}
+                                    <div className="flex justify-between text-lg font-bold">
+                                        <span>Total</span>
+                                        <span>${cartTotal.toLocaleString()}</span>
+                                    </div>
+                                </div>
                             </CardContent>
                         </Card>
-                    )}
+                        <Button onClick={handlePlaceOrder} className="w-full" size="lg" disabled={isPlaceOrderDisabled}>
+                            {isProcessing ? 'Processing...' : 'Place Order'}
+                        </Button>
+                    </div>
                 </div>
-                 <div className="md:col-span-1 space-y-8 sticky top-24">
-                     <Card>
-                        <CardHeader>
-                            <CardTitle>Order Summary</CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                           {cartItems?.map(item => (
-                             <div key={item.id} className="flex items-center gap-4">
-                               <Image src={item.imageUrl} alt={item.make} width={80} height={60} className="rounded-md object-cover" />
-                               <div className="flex-1">
-                                 <p className="font-medium">{item.make} {item.model}</p>
-                                 <p className="text-sm text-muted-foreground">${item.price.toLocaleString()}</p>
-                               </div>
-                               <p className="font-semibold">${item.price.toLocaleString()}</p>
-                             </div>
-                           ))}
-                            <div className="border-t pt-4 mt-4 space-y-2">
-                               <div className="flex justify-between">
-                                    <span>Subtotal</span>
-                                    <span>${cartTotal.toLocaleString()}</span>
-                                </div>
-                                <div className="flex justify-between text-lg font-bold">
-                                    <span>Total</span>
-                                    <span>${cartTotal.toLocaleString()}</span>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                     <Button onClick={handlePlaceOrder} className="w-full" size="lg" disabled={isPlaceOrderDisabled}>
-                        {isProcessing ? 'Processing...' : 'Place Order'}
-                    </Button>
-                </div>
-            </div>
+            </ClientOnly>
         </div>
     )
 }
-
-    
-
-    
