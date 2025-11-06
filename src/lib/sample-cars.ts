@@ -83,5 +83,61 @@ export const sampleCars = [
         engine: "5.2L V10",
         horsepower: 602,
         transmission: "7-Speed S tronic"
+    },
+    {
+        id: "7f8g9h0i-1j2k-3l4m-5n6o-7p8q9r0s1t2u",
+        make: "BMW",
+        model: "M4 Competition",
+        year: 2023,
+        price: 95000,
+        mileage: 5000,
+        color: "Isle of Man Green",
+        imageUrl: "https://images.unsplash.com/photo-1682526325372-eda4d5248995?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        description: "The BMW M4 Competition is a high-performance version of the BMW 4 Series coupe. It features a more powerful engine, sport-tuned suspension, and aggressive styling.",
+        engine: "3.0L Twin-Turbo I6",
+        horsepower: 503,
+        transmission: "8-Speed M Steptronic"
+    },
+    {
+        id: "8g9h0i1j-2k3l-4m5n-6o7p-8q9r0s1t2u3v",
+        make: "Mercedes-AMG",
+        model: "GT",
+        year: 2024,
+        price: 185000,
+        mileage: 200,
+        color: "designo Selenite Grey Magno",
+        imageUrl: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        description: "The Mercedes-AMG GT is a grand tourer sports car produced in-house by Mercedes-AMG. It combines the fascination of a genuine sports car with segment-specific technology.",
+        engine: "4.0L Twin-Turbo V8",
+        horsepower: 577,
+        transmission: "9-Speed MCT"
+    },
+    {
+        id: "9h0i1j2k-3l4m-5n6o-7p8q-9r0s1t2u3v4w",
+        make: "Chevrolet",
+        model: "Corvette Z06",
+        year: 2023,
+        price: 110000,
+        mileage: 1200,
+        color: "Torch Red",
+        imageUrl: "https://images.unsplash.com/photo-1632999128522-633946df5b9a?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        description: "The Chevrolet Corvette Z06 is a high-performance version of the Corvette sports car with a focus on track capability. It features a naturally aspirated flat-plane crank V8.",
+        engine: "5.5L LT6 V8",
+        horsepower: 670,
+        transmission: "8-Speed Dual-Clutch"
+    },
+    {
+        id: "0i1j2k3l-4m5n-6o7p-8q9r-0s1t2u3v4w5x",
+        make: "Nissan",
+        model: "GT-R Nismo",
+        year: 2024,
+        price: 220000,
+        mileage: 400,
+        color: "Stealth Gray",
+        imageUrl: "https://images.unsplash.com/photo-1632556554595-d1541b619232?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        description: "The Nissan GT-R Nismo is the pinnacle of the GT-R lineup, offering blistering performance through advanced aerodynamics and a finely-tuned suspension. It's a supercar for the true driving enthusiast.",
+        engine: "3.8L Twin-Turbo V6",
+        horsepower: 600,
+        transmission: "6-Speed Dual-Clutch"
     }
 ];
