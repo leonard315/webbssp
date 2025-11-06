@@ -101,7 +101,7 @@ export default function Home() {
           </div>
           <div className="text-center">
             <Button asChild size="lg">
-              <Link href="#">View All Inventory</Link>
+              <Link href="/inventory">View All Inventory</Link>
             </Button>
           </div>
         </div>

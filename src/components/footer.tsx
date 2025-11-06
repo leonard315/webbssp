@@ -20,10 +20,10 @@ export function Footer() {
         <div>
           <h4 className="font-semibold mb-4 text-foreground">Inventory</h4>
           <nav className="grid gap-2">
-            <Link href="#" className="hover:text-primary transition-colors">New Cars</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Used Cars</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Certified Pre-Owned</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Coming Soon</Link>
+            <Link href="/inventory" className="hover:text-primary transition-colors">New Cars</Link>
+            <Link href="/inventory" className="hover:text-primary transition-colors">Used Cars</Link>
+            <Link href="/inventory" className="hover:text-primary transition-colors">Certified Pre-Owned</Link>
+            <Link href="/inventory" className="hover:text-primary transition-colors">Coming Soon</Link>
           </nav>
         </div>
         <div>
