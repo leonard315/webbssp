@@ -25,7 +25,7 @@ export function Header() {
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           {navLinks.map((link) => (
             <Link
-              key={link.href}
+              key={`${link.href}-${link.label}`}
               href={link.href}
               className="transition-colors hover:text-primary"
             >
@@ -51,7 +51,7 @@ export function Header() {
                 <nav className="grid gap-4">
                   {navLinks.map((link) => (
                     <Link
-                      key={link.href}
+                      key={`${link.href}-${link.label}-mobile`}
                       href={link.href}
                       onClick={() => setIsOpen(false)}
                       className="text-lg font-medium transition-colors hover:text-primary"
