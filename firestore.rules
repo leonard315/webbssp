@@ -62,14 +62,14 @@ service cloud.firestore {
      * @principle Listing orders is only allowed via a query that filters by userId.
      */
      match /orders/{orderId} {
-      // Users can only get their own orders.
-      // List operations are implicitly allowed ONLY if the client-side query
-      // includes `where('userId', '==', request.auth.uid)`.
-      allow get: if isSignedIn() && isOwner(resource.data.userId);
+      // Users can get their own orders.
+      allow get: if isSignedIn() && resource.data.userId == request.auth.uid;
+      // Users can list ONLY their own orders by querying on the 'userId' field.
+      allow list: if isSignedIn() && request.query.resource.data.userId == request.auth.uid;
       allow create: if isSignedIn();
 
-      // Disallow broad list, update, and delete for now.
-      allow list, update, delete: if false;
+      // Disallow broad update and delete for now.
+      allow update, delete: if false;
     }
 
 

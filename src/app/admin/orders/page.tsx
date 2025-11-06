@@ -59,21 +59,16 @@ export default function AdminOrdersPage() {
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
 
-  // Memoize the query to fetch orders for the current user, ordered by date descending
   const ordersQuery = useMemoFirebase(
     () => {
-      // Return null if the user or firestore isn't available yet.
-      // The useCollection hook will wait until this query is valid.
       if (!user || !firestore) return null;
-
-      // This query now correctly filters orders by the current user's ID.
       return query(
         collection(firestore, 'orders'),
         where('userId', '==', user.uid),
         orderBy('orderDate', 'desc')
       );
     },
-    [firestore, user] // Dependencies are correct
+    [firestore, user]
   );
 
   const { data: orders, isLoading } = useCollection<Order>(ordersQuery);
