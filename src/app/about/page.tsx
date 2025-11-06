@@ -15,12 +15,12 @@ export default function AboutPage() {
         <Card>
           <CardHeader>
              <Image
-                src="https://picsum.photos/seed/about-us/800/600"
-                alt="Our showroom"
+                src="http://ferrari-cdn.thron.com/static/458Speciale-1280x0_2HS16E.jpg"
+                alt="About Sportscar Hub"
                 width={800}
                 height={600}
                 className="rounded-lg object-cover w-full"
-                data-ai-hint="car showroom modern"
+                data-ai-hint="ferrari sportscar"
                 />
           </CardHeader>
           <CardContent>
