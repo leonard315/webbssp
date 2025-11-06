@@ -65,6 +65,13 @@ export default function CheckoutPage() {
             setPaymentProofPreview(URL.createObjectURL(file));
         }
     };
+    
+    // Reset proof when payment method changes
+    const handlePaymentMethodChange = (value: string) => {
+        setSelectedPaymentMethod(value);
+        setPaymentProof(null);
+        setPaymentProofPreview(null);
+    }
 
     const handlePlaceOrder = async () => {
         if (!user || !cartItems || cartItems.length === 0 || !firestore) {
@@ -76,10 +83,12 @@ export default function CheckoutPage() {
             return;
         }
 
-        if (selectedPaymentMethod === 'gcash' && !paymentProof) {
+        const proofRequired = selectedPaymentMethod === 'gcash' || selectedPaymentMethod === 'bank';
+
+        if (proofRequired && !paymentProof) {
              toast({
                 title: 'Payment Proof Required',
-                description: 'Please upload a proof of your GCash payment to proceed.',
+                description: `Please upload a proof of your ${selectedPaymentMethod === 'gcash' ? 'GCash' : 'Bank'} payment to proceed.`,
                 variant: 'destructive',
             });
             return;
@@ -129,7 +138,8 @@ export default function CheckoutPage() {
         }
     };
     
-    const isPlaceOrderDisabled = isProcessing || (selectedPaymentMethod === 'gcash' && !paymentProof);
+    const needsProof = selectedPaymentMethod === 'gcash' || selectedPaymentMethod === 'bank';
+    const isPlaceOrderDisabled = isProcessing || (needsProof && !paymentProof);
 
     return (
         <div className="container py-12">
@@ -143,7 +153,7 @@ export default function CheckoutPage() {
                                 <CardDescription>Select how you'd like to pay for your new car.</CardDescription>
                             </CardHeader>
                             <CardContent>
-                                <RadioGroup value={selectedPaymentMethod} onValueChange={setSelectedPaymentMethod} className="grid md:grid-cols-2 gap-4">
+                                <RadioGroup value={selectedPaymentMethod} onValueChange={handlePaymentMethodChange} className="grid md:grid-cols-2 gap-4">
                                     {paymentMethods.map((method) => (
                                     <Label key={method.id} htmlFor={method.id} className={cn("flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground cursor-pointer", {"border-primary": selectedPaymentMethod === method.id})}>
                                         <RadioGroupItem value={method.id} id={method.id} className="sr-only" />
@@ -184,15 +194,21 @@ export default function CheckoutPage() {
                                 </CardContent>
                             </Card>
                         )}
-
-                        {selectedPaymentMethod === 'gcash' && (
+                        
+                        {(selectedPaymentMethod === 'gcash' || selectedPaymentMethod === 'bank') && (
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>GCash Payment</CardTitle>
-                                    <CardDescription>Scan the QR code or send payment to the number below.</CardDescription>
+                                    <CardTitle>{selectedPaymentMethod === 'gcash' ? 'GCash Payment' : 'Bank Transfer'}</CardTitle>
+                                    <CardDescription>
+                                        {selectedPaymentMethod === 'gcash'
+                                            ? "Scan the QR code or send payment to the number below."
+                                            : "Please transfer the total amount to the bank account below."
+                                        }
+                                    </CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-6">
-                                <Alert>
+                                {selectedPaymentMethod === 'gcash' && (
+                                    <Alert>
                                         <AlertTitle>GCash Details</AlertTitle>
                                         <AlertDescription className="flex flex-col sm:flex-row items-center gap-4 mt-2">
                                             <Image src="https://s.yimg.com/zb/imgv1/fdf01399-282a-35f4-9488-09b69236ff0f/t_500x300" alt="GCash QR Code" width={128} height={128} className="rounded-md" />
@@ -204,6 +220,21 @@ export default function CheckoutPage() {
                                             </div>
                                         </AlertDescription>
                                     </Alert>
+                                )}
+
+                                {selectedPaymentMethod === 'bank' && (
+                                     <Alert>
+                                        <AlertTitle>Bank Account Details</AlertTitle>
+                                        <AlertDescription className="mt-2">
+                                            <div className="space-y-1 text-sm">
+                                                <p><strong>Bank Name:</strong> BDO (Banco de Oro)</p>
+                                                <p><strong>Account Name:</strong> Sportscar Hub Inc.</p>
+                                                <p><strong>Account Number:</strong> 0012 3456 7890</p>
+                                                <p className="font-bold text-base mt-2">Amount: USD ${cartTotal.toLocaleString()}</p>
+                                            </div>
+                                        </AlertDescription>
+                                    </Alert>
+                                )}
 
                                     <div className="space-y-2">
                                         <Label htmlFor="payment-proof" className="text-base font-semibold">Upload Proof of Payment</Label>
