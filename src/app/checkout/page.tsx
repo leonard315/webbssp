@@ -14,8 +14,9 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useToast } from '@/hooks/use-toast';
 import { v4 as uuidv4 } from 'uuid';
-import { CreditCard, Landmark, CircleDollarSign } from 'lucide-react';
+import { CreditCard, Landmark, CircleDollarSign, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 
 type CartItem = {
@@ -43,6 +44,8 @@ export default function CheckoutPage() {
 
     const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('card');
     const [isProcessing, setIsProcessing] = useState(false);
+    const [paymentProof, setPaymentProof] = useState<File | null>(null);
+    const [paymentProofPreview, setPaymentProofPreview] = useState<string | null>(null);
 
     const cartItemsCollection = useMemoFirebase(
         () => (user ? collection(firestore, `users/${user.uid}/cartItems`) : null),
@@ -54,6 +57,14 @@ export default function CheckoutPage() {
         return cartItems?.reduce((total, item) => total + item.price * item.quantity, 0) || 0;
     }, [cartItems]);
 
+    const handleProofUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+            setPaymentProof(file);
+            setPaymentProofPreview(URL.createObjectURL(file));
+        }
+    };
+
     const handlePlaceOrder = async () => {
         if (!user || !cartItems || cartItems.length === 0 || !firestore) {
             toast({
@@ -63,10 +74,21 @@ export default function CheckoutPage() {
             });
             return;
         }
+
+        if (selectedPaymentMethod === 'gcash' && !paymentProof) {
+             toast({
+                title: 'Payment Proof Required',
+                description: 'Please upload a proof of your GCash payment to proceed.',
+                variant: 'destructive',
+            });
+            return;
+        }
         
         setIsProcessing(true);
 
         try {
+            // In a real app, you would upload the paymentProof to Firebase Storage
+            // and save the URL in the order document. For this demo, we'll just proceed.
             const batch = writeBatch(firestore);
             const orderId = uuidv4();
             const orderRef = doc(firestore, 'orders', orderId);
@@ -80,6 +102,8 @@ export default function CheckoutPage() {
                 orderDate: serverTimestamp(),
                 status: 'Pending',
                 paymentMethod: paymentMethods.find(p => p.id === selectedPaymentMethod)?.title || 'Unknown',
+                // In a real app, you'd have the URL from Firebase Storage here.
+                paymentProofUrl: paymentProof ? `proof_${orderId}_${paymentProof.name}` : null
             };
             batch.set(orderRef, orderData);
 
@@ -104,11 +128,13 @@ export default function CheckoutPage() {
         }
     };
     
+    const isPlaceOrderDisabled = isProcessing || (selectedPaymentMethod === 'gcash' && !paymentProof);
+
     return (
         <div className="container py-12">
             <h1 className="text-3xl font-bold mb-8">Checkout</h1>
             <div className="grid md:grid-cols-3 gap-12 items-start">
-                <div className="md:col-span-2">
+                <div className="md:col-span-2 space-y-8">
                     <Card>
                         <CardHeader>
                             <CardTitle>Payment Method</CardTitle>
@@ -124,36 +150,78 @@ export default function CheckoutPage() {
                                 </Label>
                                 ))}
                             </RadioGroup>
+                        </CardContent>
+                    </Card>
 
-                            {selectedPaymentMethod === 'card' && (
-                                <div className="mt-6 border-t pt-6">
-                                    <h3 className="font-semibold mb-4">Card Details</h3>
-                                    <div className="grid gap-4">
+                    {selectedPaymentMethod === 'card' && (
+                        <Card>
+                             <CardHeader>
+                                <CardTitle>Card Details</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="grid gap-4">
+                                    <div className="space-y-2">
+                                        <Label htmlFor="card-number">Card Number</Label>
+                                        <Input id="card-number" placeholder="**** **** **** ****" />
+                                    </div>
+                                    <div className="grid grid-cols-3 gap-4">
                                         <div className="space-y-2">
-                                            <Label htmlFor="card-number">Card Number</Label>
-                                            <Input id="card-number" placeholder="**** **** **** ****" />
+                                            <Label htmlFor="expiry">Expiry</Label>
+                                            <Input id="expiry" placeholder="MM/YY" />
                                         </div>
-                                        <div className="grid grid-cols-3 gap-4">
-                                            <div className="space-y-2">
-                                                <Label htmlFor="expiry">Expiry</Label>
-                                                <Input id="expiry" placeholder="MM/YY" />
-                                            </div>
-                                            <div className="space-y-2">
-                                                <Label htmlFor="cvc">CVC</Label>
-                                                <Input id="cvc" placeholder="123" />
-                                            </div>
-                                             <div className="space-y-2">
-                                                <Label htmlFor="zip">ZIP</Label>
-                                                <Input id="zip" placeholder="10001" />
-                                            </div>
+                                        <div className="space-y-2">
+                                            <Label htmlFor="cvc">CVC</Label>
+                                            <Input id="cvc" placeholder="123" />
+                                        </div>
+                                         <div className="space-y-2">
+                                            <Label htmlFor="zip">ZIP</Label>
+                                            <Input id="zip" placeholder="10001" />
                                         </div>
                                     </div>
                                 </div>
-                            )}
-                        </CardContent>
-                    </Card>
+                            </CardContent>
+                        </Card>
+                    )}
+
+                     {selectedPaymentMethod === 'gcash' && (
+                        <Card>
+                             <CardHeader>
+                                <CardTitle>GCash Payment</CardTitle>
+                                <CardDescription>Scan the QR code or send payment to the number below.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                               <Alert>
+                                    <AlertTitle>GCash Details</AlertTitle>
+                                    <AlertDescription className="flex flex-col sm:flex-row items-center gap-4 mt-2">
+                                        <Image src="/images/gcash-qr.png" alt="GCash QR Code" width={128} height={128} className="rounded-md" />
+                                        <div className="text-center sm:text-left">
+                                            <p><strong>Name:</strong> Sportscar Hub</p>
+                                            <p><strong>Number:</strong> 0917 123 4567</p>
+                                            <p className="font-bold text-lg mt-1">Amount: PHP {(cartTotal * 55).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
+                                            <p className="text-xs text-muted-foreground">(Assuming 1 USD = 55 PHP)</p>
+                                        </div>
+                                    </AlertDescription>
+                                </Alert>
+
+                                <div className="space-y-2">
+                                    <Label htmlFor="payment-proof" className="text-base font-semibold">Upload Proof of Payment</Label>
+                                     <Input id="payment-proof" type="file" accept="image/*" onChange={handleProofUpload} className="h-auto p-2" />
+                                     <p className="text-sm text-muted-foreground">Please upload a screenshot of your transaction receipt.</p>
+                                </div>
+
+                                 {paymentProofPreview && (
+                                    <div>
+                                        <h4 className="font-medium mb-2">Proof Preview:</h4>
+                                        <div className="relative border rounded-md p-2">
+                                            <Image src={paymentProofPreview} alt="Payment proof preview" width={200} height={400} className="rounded-md object-contain max-h-64 w-auto mx-auto" />
+                                        </div>
+                                    </div>
+                                )}
+                            </CardContent>
+                        </Card>
+                    )}
                 </div>
-                 <div className="md:col-span-1 space-y-8">
+                 <div className="md:col-span-1 space-y-8 sticky top-24">
                      <Card>
                         <CardHeader>
                             <CardTitle>Order Summary</CardTitle>
@@ -181,7 +249,7 @@ export default function CheckoutPage() {
                             </div>
                         </CardContent>
                     </Card>
-                     <Button onClick={handlePlaceOrder} className="w-full" size="lg" disabled={isProcessing}>
+                     <Button onClick={handlePlaceOrder} className="w-full" size="lg" disabled={isPlaceOrderDisabled}>
                         {isProcessing ? 'Processing...' : 'Place Order'}
                     </Button>
                 </div>
@@ -189,3 +257,5 @@ export default function CheckoutPage() {
         </div>
     )
 }
+
+    

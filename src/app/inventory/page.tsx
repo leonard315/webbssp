@@ -15,6 +15,7 @@ import { useToast } from '@/hooks/use-toast';
 import { v4 as uuidv4 } from 'uuid';
 import { useRouter } from 'next/navigation';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { Separator } from '@/components/ui/separator';
 
 type Car = {
   id: string;
@@ -26,11 +27,14 @@ type Car = {
   color: string;
   imageUrl: string;
   description: string;
+  engine: string;
+  horsepower: number;
+  transmission: string;
 };
 
 function CarCard({ car, onAddToCart }: { car: Car, onAddToCart: (car: Car) => void }) {
   return (
-    <Card className="flex flex-col">
+    <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <CardHeader className="p-0">
         <Link href={`/inventory/${car.id}`} className='cursor-pointer'>
             <Image
@@ -43,11 +47,29 @@ function CarCard({ car, onAddToCart }: { car: Car, onAddToCart: (car: Car) => vo
         </Link>
       </CardHeader>
       <CardContent className="p-6 flex-grow">
-        <CardTitle>{car.make} {car.model}</CardTitle>
-        <p className="text-muted-foreground text-sm">{car.year} &bull; {car.mileage.toLocaleString()} miles</p>
-        <p className="text-2xl font-bold mt-2">${car.price.toLocaleString()}</p>
+        <p className="text-sm text-muted-foreground">{car.year} &bull; {car.mileage.toLocaleString()} miles</p>
+        <CardTitle className="mt-1 text-2xl">{car.make} {car.model}</CardTitle>
+        <p className="text-2xl font-bold mt-4">${car.price.toLocaleString()}</p>
+        
+        <Separator className="my-4" />
+
+        <div className="grid grid-cols-3 gap-4 text-sm text-center">
+            <div>
+                <p className="text-muted-foreground">Engine</p>
+                <p className="font-semibold">{car.engine}</p>
+            </div>
+            <div>
+                <p className="text-muted-foreground">Horsepower</p>
+                <p className="font-semibold">{car.horsepower} hp</p>
+            </div>
+            <div>
+                <p className="text-muted-foreground">Transmission</p>
+                <p className="font-semibold">{car.transmission}</p>
+            </div>
+        </div>
+
       </CardContent>
-      <CardFooter className="p-6 pt-0">
+      <CardFooter className="p-6 pt-0 mt-auto">
          <Button onClick={() => onAddToCart(car)} className="w-full">Add to Cart</Button>
       </CardFooter>
     </Card>
@@ -59,9 +81,15 @@ function CarCardSkeleton() {
     <Card className="flex flex-col">
       <Skeleton className="rounded-t-lg w-full aspect-video" />
       <CardContent className="p-6 flex-grow">
-        <Skeleton className="h-6 w-3/4 mb-2" />
-        <Skeleton className="h-4 w-1/2 mb-4" />
-        <Skeleton className="h-8 w-1/3" />
+        <Skeleton className="h-4 w-1/2 mb-2" />
+        <Skeleton className="h-7 w-3/4 mb-4" />
+        <Skeleton className="h-8 w-1/3 mb-6" />
+        <Separator className="my-4" />
+         <div className="grid grid-cols-3 gap-4 text-sm">
+            <div className="space-y-1"><Skeleton className="h-4 w-12 mx-auto"/><Skeleton className="h-5 w-16 mx-auto"/></div>
+            <div className="space-y-1"><Skeleton className="h-4 w-16 mx-auto"/><Skeleton className="h-5 w-12 mx-auto"/></div>
+            <div className="space-y-1"><Skeleton className="h-4 w-20 mx-auto"/><Skeleton className="h-5 w-16 mx-auto"/></div>
+        </div>
       </CardContent>
       <CardFooter className="p-6 pt-0">
         <Skeleton className="h-10 w-full" />
@@ -91,7 +119,10 @@ export default function InventoryPage() {
         mileage: 100,
         color: 'Various',
         imageUrl: p.imageUrl,
-        description: `Experience the pinnacle of automotive engineering and design. This ${p.description} is a true masterpiece.`
+        description: `Experience the pinnacle of automotive engineering and design. This ${p.description} is a true masterpiece.`,
+        engine: "V8",
+        horsepower: 600,
+        transmission: "Auto"
       }));
 
   const handleAddToCart = (car: Car) => {
@@ -156,3 +187,5 @@ export default function InventoryPage() {
     </div>
   );
 }
+
+    
