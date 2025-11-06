@@ -182,12 +182,6 @@ export function Header() {
                       <DropdownMenuLabel>My Account</DropdownMenuLabel>
                       <DropdownMenuSeparator />
                        <DropdownMenuItem asChild>
-                          <Link href="/admin">
-                            <Shield className="mr-2 h-4 w-4" />
-                            Admin
-                          </Link>
-                       </DropdownMenuItem>
-                       <DropdownMenuItem asChild>
                           <Link href="/admin/orders">
                             <ShoppingCart className="mr-2 h-4 w-4" />
                             My Orders
@@ -370,9 +364,9 @@ export function Header() {
                               asChild
                               onClick={() => setIsMobileMenuOpen(false)}
                             >
-                              <Link href="/admin">
-                                <Shield className="mr-2 h-4 w-4" />
-                                Admin
+                              <Link href="/admin/orders">
+                                <ShoppingCart className="mr-2 h-4 w-4" />
+                                My Orders
                               </Link>
                             </Button>
                             <Button

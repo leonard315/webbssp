@@ -46,8 +46,8 @@ export function AdminSidebar() {
   const isAdmin = user?.uid === ADMIN_UID;
 
   const navLinks = [
-    { href: '/admin/cars', label: 'Cars', icon: Car, adminOnly: true },
-    { href: '/admin/orders', label: 'Orders', icon: ShoppingCart, adminOnly: false },
+    { href: '/admin/cars', label: 'Cars', icon: Car },
+    { href: '/admin/orders', label: 'Orders', icon: ShoppingCart },
   ];
 
   return (
@@ -67,7 +67,7 @@ export function AdminSidebar() {
           <div className="flex-1">
             <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
               {navLinks.map((link) => 
-                (!link.adminOnly || isAdmin) && (
+                (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -122,7 +122,7 @@ export function AdminSidebar() {
                 <span className="sr-only">Sportscar Hub</span>
               </Link>
               {navLinks.map((link) => 
-                (!link.adminOnly || isAdmin) && (
+                (
                 <Link
                   key={link.href}
                   href={link.href}
