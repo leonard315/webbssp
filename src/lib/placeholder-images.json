@@ -2,21 +2,21 @@
   "placeholderImages": [
     {
       "id": "1",
-      "description": "Sleek Aerodynamics",
-      "imageUrl": "https://images.unsplash.com/photo-1636923980206-55957b6e4b3c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzcG9ydHNjYXIlMjBmcm9udHxlbnwwfHx8fDE3NjI0NDMwMjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "sportscar front"
+      "description": "Porsche 911 GT3",
+      "imageUrl": "https://images.unsplash.com/photo-1613921568536-555645be4032?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwb3JzY2hlJTIwOTExfGVufDB8fHx8MTc2MjQyODcxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "porsche 911"
     },
     {
       "id": "2",
-      "description": "Powerful Engines",
-      "imageUrl": "https://images.unsplash.com/photo-1505635374747-431af16edaf2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXIlMjBlbmdpbmV8ZW58MHx8fHwxNzYyNDM0MzcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "car engine"
+      "description": "Ferrari F8 Tributo",
+      "imageUrl": "https://images.unsplash.com/photo-1731318040788-2d058658589b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmZXJyYXJpJTIwcmVkfGVufDB8fHx8MTc2MjQ0MzI2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ferrari red"
     },
     {
       "id": "3",
-      "description": "Luxury Cockpit",
-      "imageUrl": "https://images.unsplash.com/photo-1549064233-945d7063292f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXIlMjBpbnRlcmlvcnxlbnwwfHx8fDE3NjIzODM1MTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "car interior"
+      "description": "Lamborghini Huracan",
+      "imageUrl": "https://images.unsplash.com/photo-1696581082291-5230d4de01c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsYW1ib3JnaGluaSUyMHllbGxvd3xlbnwwfHx8fDE3NjI0NDMyNjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lamborghini yellow"
     }
   ]
 }
