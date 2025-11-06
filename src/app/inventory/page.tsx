@@ -139,7 +139,6 @@ export default function InventoryPage() {
     if (!firestore) return;
 
     const cartItemId = uuidv4();
-    const cartItemRef = doc(firestore, `users/${user.uid}/cartItems`, cartItemId);
     const cartItemData = {
         id: cartItemId,
         carId: car.id,
@@ -188,4 +187,3 @@ export default function InventoryPage() {
   );
 }
 
-    
