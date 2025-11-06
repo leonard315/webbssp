@@ -61,7 +61,7 @@ export default function AdminOrdersPage() {
 
   const ordersQuery = useMemoFirebase(
     () => {
-      if (!user || !firestore) return null;
+      if (!user) return null;
       return query(
         collection(firestore, 'orders'),
         where('userId', '==', user.uid),
