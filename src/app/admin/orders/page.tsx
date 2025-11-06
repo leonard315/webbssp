@@ -58,7 +58,7 @@ export default function AdminOrdersPage() {
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
 
-  // Memoize the query to fetch orders, ordered by date descending
+  // Memoize the query to fetch orders for the current user, ordered by date descending
   const ordersQuery = useMemoFirebase(
     () =>
       user
