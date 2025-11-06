@@ -14,12 +14,16 @@ import { Menu, Car, Shield, LogOut } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth, useUser } from '@/firebase';
-import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
+import {
+  initiateEmailSignIn,
+  initiateEmailSignUp,
+} from '@/firebase/non-blocking-login';
 import { signOut } from 'firebase/auth';
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSignInSheetOpen, setIsSignInSheetOpen] = useState(false);
+  const [isSignUpSheetOpen, setIsSignUpSheetOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const auth = useAuth();
   const { user } = useUser();
@@ -33,7 +37,6 @@ export function Header() {
 
   const handleSignIn = () => {
     if (!email || !password) {
-      // Basic validation to prevent Firebase error
       console.error('Email and password cannot be empty.');
       return;
     }
@@ -43,9 +46,31 @@ export function Header() {
     setPassword('');
   };
 
+  const handleSignUp = () => {
+    if (!email || !password) {
+      console.error('Email and password cannot be empty for sign-up.');
+      return;
+    }
+    initiateEmailSignUp(auth, email, password);
+    setIsSignUpSheetOpen(false);
+    setEmail('');
+    setPassword('');
+  };
+
   const handleSignOut = () => {
     signOut(auth);
   };
+
+  const openSignUpSheet = () => {
+    setIsSignInSheetOpen(false);
+    setIsSignUpSheetOpen(true);
+  };
+
+  const openSignInSheet = () => {
+    setIsSignUpSheetOpen(false);
+    setIsSignInSheetOpen(true);
+  };
+
 
   const navLinks = [
     { href: '/inventory', label: 'Inventory' },
@@ -94,57 +119,123 @@ export function Header() {
                     </Button>
                   </div>
                 ) : (
-                  <Sheet
-                    open={isSignInSheetOpen}
-                    onOpenChange={setIsSignInSheetOpen}
-                  >
-                    <SheetTrigger asChild>
-                      <Button variant="outline">Sign In</Button>
-                    </SheetTrigger>
-                    <SheetContent side="right">
-                      <SheetHeader>
-                        <SheetTitle>Sign In</SheetTitle>
-                      </SheetHeader>
-                      <div className="grid gap-4 py-4">
-                        <div className="grid grid-cols-4 items-center gap-4">
-                          <Label htmlFor="email" className="text-right">
-                            Email
-                          </Label>
-                          <Input
-                            id="email"
-                            type="email"
-                            placeholder="you@example.com"
-                            className="col-span-3"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                          />
+                  <>
+                   <Sheet
+                      open={isSignInSheetOpen}
+                      onOpenChange={setIsSignInSheetOpen}
+                    >
+                      <SheetTrigger asChild>
+                        <Button variant="outline">Sign In</Button>
+                      </SheetTrigger>
+                      <SheetContent side="right">
+                        <SheetHeader>
+                          <SheetTitle>Sign In</SheetTitle>
+                        </SheetHeader>
+                        <div className="grid gap-4 py-4">
+                          <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="email" className="text-right">
+                              Email
+                            </Label>
+                            <Input
+                              id="email"
+                              type="email"
+                              placeholder="you@example.com"
+                              className="col-span-3"
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)}
+                            />
+                          </div>
+                          <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="password" className="text-right">
+                              Password
+                            </Label>
+                            <Input
+                              id="password"
+                              type="password"
+                              className="col-span-3"
+                              value={password}
+                              onChange={(e) => setPassword(e.target.value)}
+                            />
+                          </div>
                         </div>
-                        <div className="grid grid-cols-4 items-center gap-4">
-                          <Label htmlFor="password" className="text-right">
-                            Password
-                          </Label>
-                          <Input
-                            id="password"
-                            type="password"
-                            className="col-span-3"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                          />
+                        <div className="flex justify-end">
+                          <Button type="submit" onClick={handleSignIn}>
+                            Sign In
+                          </Button>
                         </div>
-                      </div>
-                      <div className="flex justify-end">
-                        <Button type="submit" onClick={handleSignIn}>
-                          Sign In
-                        </Button>
-                      </div>
-                      <div className="mt-4 text-center text-sm">
-                        Don't have an account?{' '}
-                        <Link href="#" className="underline">
-                          Sign up
-                        </Link>
-                      </div>
-                    </SheetContent>
-                  </Sheet>
+                        <div className="mt-4 text-center text-sm">
+                          Don't have an account?{' '}
+                          <Button
+                            variant="link"
+                            className="p-0 h-auto"
+                            onClick={openSignUpSheet}
+                          >
+                            Sign up
+                          </Button>
+                        </div>
+                      </SheetContent>
+                    </Sheet>
+
+                    {/* Sign Up Sheet */}
+                    <Sheet
+                      open={isSignUpSheetOpen}
+                      onOpenChange={setIsSignUpSheetOpen}
+                    >
+                      <SheetContent side="right">
+                        <SheetHeader>
+                          <SheetTitle>Create Account</SheetTitle>
+                        </SheetHeader>
+                        <div className="grid gap-4 py-4">
+                          <div className="grid grid-cols-4 items-center gap-4">
+                            <Label
+                              htmlFor="signup-email"
+                              className="text-right"
+                            >
+                              Email
+                            </Label>
+                            <Input
+                              id="signup-email"
+                              type="email"
+                              placeholder="you@example.com"
+                              className="col-span-3"
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)}
+                            />
+                          </div>
+                          <div className="grid grid-cols-4 items-center gap-4">
+                            <Label
+                              htmlFor="signup-password"
+                              className="text-right"
+                            >
+                              Password
+                            </Label>
+                            <Input
+                              id="signup-password"
+                              type="password"
+                              className="col-span-3"
+                              value={password}
+                              onChange={(e) => setPassword(e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className="flex justify-end">
+                          <Button type="submit" onClick={handleSignUp}>
+                            Sign Up
+                          </Button>
+                        </div>
+                        <div className="mt-4 text-center text-sm">
+                          Already have an account?{' '}
+                           <Button
+                            variant="link"
+                            className="p-0 h-auto"
+                            onClick={openSignInSheet}
+                          >
+                            Sign In
+                          </Button>
+                        </div>
+                      </SheetContent>
+                    </Sheet>
+                  </>
                 )}
 
                 {/* Mobile Menu */}
@@ -205,14 +296,25 @@ export function Header() {
                             </Button>
                           </div>
                         ) : (
-                          <Button
-                            onClick={() => {
-                              setIsMobileMenuOpen(false);
-                              setIsSignInSheetOpen(true);
-                            }}
-                          >
-                            Sign In
-                          </Button>
+                           <div className="flex flex-col gap-2">
+                              <Button
+                                onClick={() => {
+                                  setIsMobileMenuOpen(false);
+                                  openSignInSheet();
+                                }}
+                              >
+                                Sign In
+                              </Button>
+                               <Button
+                                variant="secondary"
+                                onClick={() => {
+                                  setIsMobileMenuOpen(false);
+                                  openSignUpSheet();
+                                }}
+                              >
+                                Sign Up
+                              </Button>
+                           </div>
                         )}
                       </div>
                     </SheetContent>
