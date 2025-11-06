@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Car, X } from 'lucide-react';
+import { Menu, Car } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
@@ -27,7 +27,7 @@ export function Header() {
             <span className="sr-only">Sportscar Hub</span>
           </Link>
           <nav className="flex items-center gap-6 text-sm font-medium">
-            {navLinks.slice(0,2).map((link) => (
+            {navLinks.slice(0, 2).map((link) => (
               <Link
                 key={`${link.href}-${link.label}`}
                 href={link.href}
