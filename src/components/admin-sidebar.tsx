@@ -38,15 +38,16 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useUser } from '@/firebase';
 
+const ADMIN_UID = 'p6Y0dt2Vn7VQvUZ6DgmTzMRrvg93';
+
 export function AdminSidebar() {
   const pathname = usePathname();
   const { user } = useUser();
+  const isAdmin = user?.uid === ADMIN_UID;
 
   const navLinks = [
-    { href: '/admin/cars', label: 'Cars', icon: Car },
-    { href: '/admin/orders', label: 'Orders', icon: ShoppingCart },
-    // { href: '/admin/customers', label: 'Customers', icon: Users },
-    // { href: '/admin/analytics', label: 'Analytics', icon: LineChart },
+    { href: '/admin/cars', label: 'Cars', icon: Car, adminOnly: true },
+    { href: '/admin/orders', label: 'Orders', icon: ShoppingCart, adminOnly: false },
   ];
 
   return (
@@ -65,7 +66,8 @@ export function AdminSidebar() {
           </div>
           <div className="flex-1">
             <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
-              {navLinks.map((link) => (
+              {navLinks.map((link) => 
+                (!link.adminOnly || isAdmin) && (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -76,11 +78,6 @@ export function AdminSidebar() {
                 >
                   <link.icon className="h-4 w-4" />
                   {link.label}
-                  {link.count && (
-                    <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
-                      {link.count}
-                    </Badge>
-                  )}
                 </Link>
               ))}
             </nav>
@@ -124,7 +121,8 @@ export function AdminSidebar() {
                 <Package2 className="h-6 w-6" />
                 <span className="sr-only">Sportscar Hub</span>
               </Link>
-              {navLinks.map((link) => (
+              {navLinks.map((link) => 
+                (!link.adminOnly || isAdmin) && (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -135,11 +133,6 @@ export function AdminSidebar() {
                 >
                   <link.icon className="h-5 w-5" />
                   {link.label}
-                  {link.count && (
-                    <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
-                      {link.count}
-                    </Badge>
-                  )}
                 </Link>
               ))}
             </nav>
@@ -184,5 +177,3 @@ export function AdminSidebar() {
     </>
   );
 }
-
-    

@@ -43,6 +43,10 @@ type Order = {
   userId: string;
 };
 
+// This is a placeholder for an admin UID. 
+// In a real application, you would manage roles using custom claims or a database lookup.
+const ADMIN_UID = 'p6Y0dt2Vn7VQvUZ6DgmTzMRrvg93';
+
 // Helper function to format the Firestore Timestamp
 function formatDateTime(timestamp: Timestamp | null | undefined) {
   if (!timestamp) return 'N/A';
@@ -59,32 +63,44 @@ export default function AdminOrdersPage() {
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
 
+  const isAdmin = user?.uid === ADMIN_UID;
+
   const ordersQuery = useMemoFirebase(
     () => {
       if (!user) return null;
-      return query(
-        collection(firestore, 'orders'),
-        where('userId', '==', user.uid),
-        orderBy('orderDate', 'desc')
-      );
+      
+      const ordersCollection = collection(firestore, 'orders');
+      if (isAdmin) {
+        // Admin can see all orders
+        return query(ordersCollection, orderBy('orderDate', 'desc'));
+      } else {
+        // Regular user can only see their own orders
+        return query(
+          ordersCollection,
+          where('userId', '==', user.uid),
+          orderBy('orderDate', 'desc')
+        );
+      }
     },
-    [firestore, user]
+    [firestore, user, isAdmin]
   );
 
   const { data: orders, isLoading } = useCollection<Order>(ordersQuery);
+  const pageTitle = isAdmin ? "All Customer Orders" : "My Orders";
+  const pageDescription = isAdmin ? "View and manage all orders." : "View your order history.";
 
   if (isUserLoading) {
      return (
        <div className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
          <PageHeader
-          title="My Orders"
-          description="View your order history."
+          title={pageTitle}
+          description={pageDescription}
         />
         <Card>
            <CardHeader>
             <CardTitle>Your Orders</CardTitle>
             <CardDescription>
-              Loading your order history...
+              Loading order history...
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -134,7 +150,7 @@ export default function AdminOrdersPage() {
           Access Denied
         </h1>
         <p className="mt-2 text-lg text-muted-foreground">
-          Please sign in to view your orders.
+          Please sign in to view orders.
         </p>
          <Button asChild className="mt-6">
             <Link href="/">Go to Homepage</Link>
@@ -147,14 +163,14 @@ export default function AdminOrdersPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
       <PageHeader
-        title="My Orders"
-        description="View your past orders and their status."
+        title={pageTitle}
+        description={pageDescription}
       />
       <Card>
         <CardHeader>
-          <CardTitle>Your Orders</CardTitle>
+          <CardTitle>Order History</CardTitle>
           <CardDescription>
-            A list of all your past purchases.
+            A list of all placed purchases.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -225,11 +241,13 @@ export default function AdminOrdersPage() {
             <div className="text-center py-16">
               <h2 className="text-2xl font-semibold">No Orders Found</h2>
               <p className="text-muted-foreground mt-2">
-                You haven't placed any orders yet.
+                There are no orders to display yet.
               </p>
-              <Button asChild className="mt-4">
-                <Link href="/inventory">Start Shopping</Link>
-              </Button>
+               {!isAdmin && (
+                 <Button asChild className="mt-4">
+                  <Link href="/inventory">Start Shopping</Link>
+                </Button>
+               )}
             </div>
           )}
         </CardContent>

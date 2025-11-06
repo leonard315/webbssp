@@ -8,7 +8,7 @@
  * Data Structure:
  * - /cars/{carId}: Stores car details. Publicly readable.
  * - /users/{userId}/cartItems/{cartItemId}: Stores individual cart items. User-owned.
- * - /orders/{orderId}: Stores customer orders. Users can only read their own orders.
+ * - /orders/{orderId}: Stores customer orders. Users can only read their own orders. Admins can read all orders.
  *
  * Key Security Decisions:
  * - Public car listings.
@@ -57,15 +57,19 @@ service cloud.firestore {
     /**
      * @description Manages customer orders.
      * @path /orders/{orderId}
-     * @allow (get) User can get their own order.
+     * @allow (get) User can get their own order. Admins can get any order.
+     * @allow (list) User can list their own orders, Admins can list all orders.
      * @allow (create) Any signed-in user can create an order.
-     * @principle Listing orders is only allowed via a query that filters by userId.
+     * @principle Listing orders is only allowed via a query that filters by userId, unless user is an admin.
      */
      match /orders/{orderId} {
-      // Users can get their own orders.
-      allow get: if isSignedIn() && resource.data.userId == request.auth.uid;
-      // Users can list ONLY their own orders by querying on the 'userId' field.
-      allow list: if isSignedIn() && request.query.where.userId == request.auth.uid;
+      // Admins can get any order. Users can get their own orders.
+      allow get: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+
+      // Admins can list all orders. Users can only list their own.
+      allow list: if isSignedIn() && (isAdmin() || request.query.where.userId == request.auth.uid);
+      
+      // Any signed-in user can create an order.
       allow create: if isSignedIn();
 
       // Disallow broad update and delete for now.
@@ -80,6 +84,12 @@ service cloud.firestore {
 
     function isOwner(userId) {
       return request.auth.uid == userId;
+    }
+
+    // This is a placeholder for a real admin check.
+    // In a production app, this would check for a custom claim: return request.auth.token.admin == true;
+    function isAdmin() {
+      return request.auth.uid == 'p6Y0dt2Vn7VQvUZ6DgmTzMRrvg93';
     }
   }
 }
