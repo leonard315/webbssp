@@ -92,7 +92,7 @@ export const sampleCars = [
         price: 95000,
         mileage: 5000,
         color: "Isle of Man Green",
-        imageUrl: "https://images.unsplash.com/photo-1682526325372-eda4d5248995?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        imageUrl: "https://www.slashgear.com/img/gallery/2023-bmw-m4-csl-review-brutally-good/l-intro-1676043003.jpg",
         description: "The BMW M4 Competition is a high-performance version of the BMW 4 Series coupe. It features a more powerful engine, sport-tuned suspension, and aggressive styling.",
         engine: "3.0L Twin-Turbo I6",
         horsepower: 503,

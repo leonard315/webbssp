@@ -51,6 +51,12 @@ const nextConfig: NextConfig = {
         hostname: 'ferrari-cdn.thron.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.slashgear.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
