@@ -10,8 +10,7 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { href: '#', label: 'New Cars' },
-    { href: '#', label: 'Used Cars' },
+    { href: '/inventory', label: 'Inventory' },
     { href: '#', label: 'Trade-in' },
     { href: '#', label: 'Financing' },
   ];
