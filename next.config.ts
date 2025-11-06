@@ -77,7 +77,7 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https',
+        protocol: 'https://',
         hostname: 'www.toyota.com',
         port: '',
         pathname: '/**',
@@ -85,6 +85,12 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'media.ed.edmunds-media.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.topgear.com',
         port: '',
         pathname: '/**',
       }
