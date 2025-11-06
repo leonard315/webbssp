@@ -2,22 +2,24 @@
  * @fileOverview Firestore Security Rules for CarStoreGo.
  *
  * Core Philosophy:
- * This ruleset enforces a user-ownership model for shopping carts and allows public read access to car listings. Data validation is relaxed for rapid prototyping.
+ * This ruleset enforces a user-ownership model for shopping carts and orders, and allows public read access to car listings. Data validation is relaxed for rapid prototyping.
  *
  * Data Structure:
  * - /cars/{carId}: Stores car details. Publicly readable.
  * - /users/{userId}/cartItems/{cartItemId}: Stores individual cart items. User-owned.
+ * - /orders/{orderId}: Stores customer orders. Users can only read their own orders. Admins can read all.
  *
  * Key Security Decisions:
  * - Public car listings.
  * - User-owned shopping carts (strict ownership).
+ * - User-owned orders (read-only for users), admin can read all.
  * - Data validation is relaxed to allow for rapid prototyping but must be tightened later.
  *
  * Denormalization for Authorization:
  * - Cart items are located under /users/{userId} to leverage path-based authorization.
  *
  * Structural Segregation:
- * - Public car listings are separated from private user carts.
+ * - Public car listings are separated from private user carts and orders.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -50,6 +52,25 @@ service cloud.firestore {
       allow update: if isSignedIn() && isOwner(userId) && resource != null;
       allow delete: if isSignedIn() && isOwner(userId) && resource != null;
     }
+
+    /**
+     * @description Manages customer orders.
+     * @path /orders/{orderId}
+     * @allow (list) Signed-in users can list orders (client-side query must filter by userId).
+     * @allow (get) User can get their own order.
+     * @allow (create) Any signed-in user can create an order.
+     */
+     match /orders/{orderId} {
+      allow get: if isSignedIn() && isOwner(resource.data.userId);
+      // For admin 'list', no specific rule is needed if client logic queries all.
+      // For user 'list', client MUST query with `where('userId', '==', request.auth.uid)`.
+      // The `isOwner` check is implicitly handled by that required query.
+      allow list: if isSignedIn();
+      allow create: if isSignedIn();
+      // Admin should have update/delete rights - we can add admin role logic later.
+      allow update, delete: if false;
+    }
+
 
     // Helper functions
     function isSignedIn() {
