@@ -162,12 +162,10 @@ export const sampleCars = [
         price: 60000,
         mileage: 800,
         color: "Renaissance Red 2.0",
-        imageUrl: "https://images.hgmsites.net/hug/2023-toyota-gr-supra_100853554_h.jpg",
+        imageUrl: "https://media.ed.edmunds-media.com/toyota/gr-supra/2023/oem/2023_toyota_gr-supra_coupe_20_fq_oem_1_1600.jpg",
         description: "The Toyota GR Supra is a thrilling sports car with a legendary name. Co-developed with BMW, it offers a potent turbocharged engine, rear-wheel-drive dynamics, and a striking design.",
         engine: "3.0L Turbo I6",
         horsepower: 382,
         transmission: "8-Speed Automatic"
     }
 ];
-
-    

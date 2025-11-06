@@ -81,11 +81,15 @@ const nextConfig: NextConfig = {
         hostname: 'www.toyota.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'media.ed.edmunds-media.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
 };
 
 export default nextConfig;
-
-    
