@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
         hostname: 's1.paultan.org',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.ferrari.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
