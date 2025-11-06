@@ -40,6 +40,7 @@ type Order = {
   status: 'Pending' | 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';
   totalAmount: number;
   items: CarItem[];
+  userId: string;
 };
 
 // Helper function to format the Firestore Timestamp
@@ -61,14 +62,14 @@ export default function AdminOrdersPage() {
   // Memoize the query to fetch orders for the current user, ordered by date descending
   const ordersQuery = useMemoFirebase(
     () => {
-      if (!user || !firestore) return null;
+      if (!user?.uid || !firestore) return null;
       return query(
         collection(firestore, 'orders'),
         where('userId', '==', user.uid),
         orderBy('orderDate', 'desc')
       );
     },
-    [firestore, user]
+    [firestore, user?.uid]
   );
 
   const { data: orders, isLoading } = useCollection<Order>(ordersQuery);
