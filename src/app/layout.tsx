@@ -25,7 +25,7 @@ export default function RootLayout({
       >
         <FirebaseClientProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pb-16 md:pb-0">{children}</main>
           <Footer />
           <Toaster />
         </FirebaseClientProvider>
