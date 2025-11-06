@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -5,6 +6,7 @@ import { placeholderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { ClientOnly } from '@/components/client-only';
 
 export default function Home() {
   return (
@@ -27,29 +29,31 @@ export default function Home() {
               The premier destination for new and pre-owned luxury sportscars.
             </p>
             <div className="bg-background/80 backdrop-blur-sm p-6 rounded-lg shadow-2xl max-w-2xl mx-auto">
-              <form className="grid sm:grid-cols-3 gap-4">
-                <Select>
-                  <SelectTrigger aria-label="Make">
-                    <SelectValue placeholder="Select Make" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="porsche">Porsche</SelectItem>
-                    <SelectItem value="ferrari">Ferrari</SelectItem>
-                    <SelectItem value="lamborghini">Lamborghini</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Select>
-                  <SelectTrigger aria-label="Model">
-                    <SelectValue placeholder="Select Model" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="911">911</SelectItem>
-                    <SelectItem value="f8">F8 Tributo</SelectItem>
-                    <SelectItem value="huracan">Huracan</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Button type="submit" size="lg" className="w-full">Search</Button>
-              </form>
+              <ClientOnly>
+                <form className="grid sm:grid-cols-3 gap-4">
+                  <Select>
+                    <SelectTrigger aria-label="Make">
+                      <SelectValue placeholder="Select Make" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="porsche">Porsche</SelectItem>
+                      <SelectItem value="ferrari">Ferrari</SelectItem>
+                      <SelectItem value="lamborghini">Lamborghini</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Select>
+                    <SelectTrigger aria-label="Model">
+                      <SelectValue placeholder="Select Model" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="911">911</SelectItem>
+                      <SelectItem value="f8">F8 Tributo</SelectItem>
+                      <SelectItem value="huracan">Huracan</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Button type="submit" size="lg" className="w-full">Search</Button>
+                </form>
+              </ClientOnly>
             </div>
           </div>
         </div>
