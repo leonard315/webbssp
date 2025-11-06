@@ -148,7 +148,7 @@ export const sampleCars = [
         price: 85000,
         mileage: 4000,
         color: "Race Red",
-        imageUrl: "https://images.hgmsites.net/hug/2022-ford-mustang-shelby-gt500_100816999_h.jpg",
+        imageUrl: "https://www.carscoops.com/wp-content/uploads/2019/09/3f2ff3ff-ford-mustang-shelby-gt500.jpg",
         description: "The Ford Mustang Shelby GT500 is the most powerful street-legal Ford ever built. It's a track-ready beast with a supercharged V8 engine and an aggressive aerodynamic design.",
         engine: "5.2L Supercharged V8",
         horsepower: 760,
