@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -84,7 +85,7 @@ export function Header() {
 
   const navLinks = [
     { href: '/inventory', label: 'Inventory' },
-    { href: '/admin/orders', label: 'My Orders' },
+    { href: '/admin/orders', label: 'My Orders', requiresAuth: true },
     { href: '/about', label: 'About' },
   ];
 
@@ -101,13 +102,15 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
             {navLinks.map((link) => (
-              <Link
-                key={`${link.href}-${link.label}`}
-                href={link.href}
-                className="transition-colors hover:text-primary"
-              >
-                {link.label}
-              </Link>
+              (!link.requiresAuth || user) && (
+                <Link
+                  key={`${link.href}-${link.label}`}
+                  href={link.href}
+                  className="transition-colors hover:text-primary"
+                >
+                  {link.label}
+                </Link>
+              )
             ))}
           </nav>
 
@@ -290,14 +293,16 @@ export function Header() {
                         </Link>
                         <nav className="grid gap-4">
                           {navLinks.map((link) => (
-                            <Link
-                              key={`${link.href}-${link.label}-mobile`}
-                              href={link.href}
-                              onClick={() => setIsMobileMenuOpen(false)}
-                              className="text-lg font-medium transition-colors hover:text-primary"
-                            >
-                              {link.label}
-                            </Link>
+                             (!link.requiresAuth || user) && (
+                                <Link
+                                key={`${link.href}-${link.label}-mobile`}
+                                href={link.href}
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                className="text-lg font-medium transition-colors hover:text-primary"
+                                >
+                                {link.label}
+                                </Link>
+                             )
                           ))}
                         </nav>
                         {user ? (
