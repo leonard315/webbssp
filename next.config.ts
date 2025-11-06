@@ -33,6 +33,12 @@ const nextConfig: NextConfig = {
         hostname: 's.yimg.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 's1.paultan.org',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
