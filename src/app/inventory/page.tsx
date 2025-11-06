@@ -100,7 +100,6 @@ export default function InventoryPage() {
       toast({
         title: 'Please sign in',
         description: 'You need to be signed in to add items to your cart.',
-        variant: 'destructive',
       });
       // Optionally, trigger sign-in sheet to open
       return;
