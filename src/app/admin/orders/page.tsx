@@ -1,7 +1,7 @@
 
 'use client';
 
-import { collection, query, orderBy, Timestamp } from 'firebase/firestore';
+import { collection, query, orderBy, Timestamp, where } from 'firebase/firestore';
 import { useFirestore, useCollection, useUser } from '@/firebase';
 import { useMemoFirebase } from '@/firebase/provider';
 import { Badge } from '@/components/ui/badge';
@@ -25,6 +25,13 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import Image from 'next/image';
+
+type CarItem = {
+  make: string;
+  model: string;
+  imageUrl: string;
+}
 
 type Order = {
   id: string;
@@ -32,6 +39,7 @@ type Order = {
   orderDate: Timestamp;
   status: 'Pending' | 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';
   totalAmount: number;
+  items: CarItem[];
 };
 
 // Helper function to format the Firestore Timestamp
@@ -51,11 +59,10 @@ export default function AdminOrdersPage() {
   const { user, isUserLoading } = useUser();
 
   // Memoize the query to fetch orders, ordered by date descending
-  // This query will only run if the user is authenticated.
   const ordersQuery = useMemoFirebase(
     () =>
       user
-        ? query(collection(firestore, 'orders'), orderBy('orderDate', 'desc'))
+        ? query(collection(firestore, 'orders'), where('userId', '==', user.uid), orderBy('orderDate', 'desc'))
         : null,
     [firestore, user]
   );
@@ -66,29 +73,33 @@ export default function AdminOrdersPage() {
      return (
        <div className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
          <PageHeader
-          title="Orders"
-          description="View and manage all customer orders in real-time."
+          title="My Orders"
+          description="View your order history."
         />
         <Card>
            <CardHeader>
-            <CardTitle>All Orders</CardTitle>
+            <CardTitle>Your Orders</CardTitle>
             <CardDescription>
-              Loading customer orders...
+              Loading your order history...
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Customer</TableHead>
+                  <TableHead className="hidden sm:table-cell w-[80px]">Image</TableHead>
+                  <TableHead>Products</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="hidden md:table-cell">Date</TableHead>
                   <TableHead className="text-right">Amount</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {Array.from({ length: 5 }).map((_, i) => (
+                {Array.from({ length: 3 }).map((_, i) => (
                   <TableRow key={i}>
+                    <TableCell className="hidden sm:table-cell">
+                       <Skeleton className="h-12 w-12 rounded-md" />
+                    </TableCell>
                     <TableCell>
                       <Skeleton className="h-5 w-40" />
                     </TableCell>
@@ -132,21 +143,22 @@ export default function AdminOrdersPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
       <PageHeader
-        title="Orders"
-        description="View and manage all customer orders in real-time."
+        title="My Orders"
+        description="View your past orders and their status."
       />
       <Card>
         <CardHeader>
-          <CardTitle>All Orders</CardTitle>
+          <CardTitle>Your Orders</CardTitle>
           <CardDescription>
-            A real-time list of all orders from your customers.
+            A list of all your past purchases.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Customer</TableHead>
+                <TableHead className="hidden sm:table-cell w-[80px]">Image</TableHead>
+                <TableHead>Products</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="hidden md:table-cell">Date</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
@@ -156,6 +168,9 @@ export default function AdminOrdersPage() {
               {isLoading &&
                 Array.from({ length: 5 }).map((_, i) => (
                   <TableRow key={i}>
+                     <TableCell className="hidden sm:table-cell">
+                       <Skeleton className="h-12 w-12 rounded-md" />
+                    </TableCell>
                     <TableCell>
                       <Skeleton className="h-5 w-40" />
                     </TableCell>
@@ -172,8 +187,22 @@ export default function AdminOrdersPage() {
                 ))}
               {orders?.map((order) => (
                 <TableRow key={order.id}>
+                    <TableCell className="hidden sm:table-cell">
+                      {order.items && order.items.length > 0 && (
+                        <Image
+                          src={order.items[0].imageUrl}
+                          alt={order.items[0].make}
+                          width={64}
+                          height={64}
+                          className="rounded-md object-cover"
+                        />
+                      )}
+                    </TableCell>
                   <TableCell>
-                    <div className="font-medium">{order.userEmail}</div>
+                    <div className="font-medium">
+                      {order.items?.map(item => `${item.make} ${item.model}`).join(', ')}
+                    </div>
+                    <div className="text-sm text-muted-foreground">{order.userEmail}</div>
                   </TableCell>
                   <TableCell>
                     <Badge variant="outline">{order.status}</Badge>
@@ -192,8 +221,11 @@ export default function AdminOrdersPage() {
             <div className="text-center py-16">
               <h2 className="text-2xl font-semibold">No Orders Found</h2>
               <p className="text-muted-foreground mt-2">
-                As customers place orders, they will appear here in real-time.
+                You haven't placed any orders yet.
               </p>
+              <Button asChild className="mt-4">
+                <Link href="/inventory">Start Shopping</Link>
+              </Button>
             </div>
           )}
         </CardContent>
