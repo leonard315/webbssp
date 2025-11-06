@@ -65,7 +65,7 @@ service cloud.firestore {
       // Users can get their own orders.
       allow get: if isSignedIn() && resource.data.userId == request.auth.uid;
       // Users can list ONLY their own orders by querying on the 'userId' field.
-      allow list: if isSignedIn() && request.query.resource.data.userId == request.auth.uid;
+      allow list: if isSignedIn() && request.query.where.userId == request.auth.uid;
       allow create: if isSignedIn();
 
       // Disallow broad update and delete for now.
