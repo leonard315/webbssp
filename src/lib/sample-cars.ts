@@ -120,7 +120,7 @@ export const sampleCars = [
         price: 110000,
         mileage: 1200,
         color: "Torch Red",
-        imageUrl: "https://images.unsplash.com/photo-1632999128522-633946df5b9a?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        imageUrl: "https://www.carscoops.com/wp-content/uploads/2023/07/Corvette-Z06a.jpg",
         description: "The Chevrolet Corvette Z06 is a high-performance version of the Corvette sports car with a focus on track capability. It features a naturally aspirated flat-plane crank V8.",
         engine: "5.5L LT6 V8",
         horsepower: 670,

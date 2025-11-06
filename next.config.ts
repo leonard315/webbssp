@@ -57,6 +57,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.slashgear.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.carscoops.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
