@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Car } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { ClientOnly } from './client-only';
 
 export function Footer() {
   return (
@@ -40,10 +41,12 @@ export function Footer() {
           <p className="text-sm mb-4">
             Sign up for our newsletter to get the latest news, updates, and special offers.
           </p>
-          <form className="flex gap-2">
-            <Input type="email" placeholder="Enter your email" className="bg-background"/>
-            <Button type="submit">Subscribe</Button>
-          </form>
+          <ClientOnly>
+            <form className="flex gap-2">
+              <Input type="email" placeholder="Enter your email" className="bg-background"/>
+              <Button type="submit">Subscribe</Button>
+            </form>
+          </ClientOnly>
         </div>
       </div>
       <div className="border-t">
