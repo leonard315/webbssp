@@ -2,14 +2,18 @@
 
 import Image from 'next/image';
 import { useCollection } from '@/firebase/firestore/use-collection';
-import { collection } from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
+import { collection, doc, setDoc } from 'firebase/firestore';
+import { useAuth, useFirestore, useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useMemoFirebase } from '@/firebase/provider';
 import { Skeleton } from '@/components/ui/skeleton';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { useToast } from '@/hooks/use-toast';
+import { v4 as uuidv4 } from 'uuid';
+import { useRouter } from 'next/navigation';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 type Car = {
   id: string;
@@ -23,17 +27,19 @@ type Car = {
   description: string;
 };
 
-function CarCard({ car }: { car: Car }) {
+function CarCard({ car, onAddToCart }: { car: Car, onAddToCart: (car: Car) => void }) {
   return (
     <Card className="flex flex-col">
       <CardHeader className="p-0">
-        <Image
-          alt={`${car.make} ${car.model}`}
-          className="rounded-t-lg object-cover w-full aspect-video"
-          height="250"
-          src={car.imageUrl}
-          width="400"
-        />
+        <Link href={`/inventory/${car.id}`} className='cursor-pointer'>
+            <Image
+            alt={`${car.make} ${car.model}`}
+            className="rounded-t-lg object-cover w-full aspect-video"
+            height="250"
+            src={car.imageUrl}
+            width="400"
+            />
+        </Link>
       </CardHeader>
       <CardContent className="p-6 flex-grow">
         <CardTitle>{car.make} {car.model}</CardTitle>
@@ -41,9 +47,7 @@ function CarCard({ car }: { car: Car }) {
         <p className="text-2xl font-bold mt-2">${car.price.toLocaleString()}</p>
       </CardContent>
       <CardFooter className="p-6 pt-0">
-        <Button asChild className="w-full">
-          <Link href={`/inventory/${car.id}`}>View Details</Link>
-        </Button>
+         <Button onClick={() => onAddToCart(car)} className="w-full">Add to Cart</Button>
       </CardFooter>
     </Card>
   );
@@ -67,6 +71,11 @@ function CarCardSkeleton() {
 
 export default function InventoryPage() {
   const firestore = useFirestore();
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
+  const { toast } = useToast();
+  const router = useRouter();
+
   const carsCollection = useMemoFirebase(() => collection(firestore, 'cars'), [firestore]);
   const { data: cars, isLoading } = useCollection<Car>(carsCollection);
 
@@ -84,6 +93,44 @@ export default function InventoryPage() {
         description: `Experience the pinnacle of automotive engineering and design. This ${p.description} is a true masterpiece.`
       }));
 
+  const handleAddToCart = (car: Car) => {
+    if (isUserLoading) return;
+    if (!user) {
+      toast({
+        title: 'Please Sign In',
+        description: 'You need to be signed in to add items to your cart.',
+        variant: 'destructive',
+      });
+      // Optionally, trigger sign-in sheet to open
+      return;
+    }
+
+    if (!firestore) return;
+
+    const cartItemId = uuidv4();
+    const cartItemRef = doc(firestore, `users/${user.uid}/cartItems`, cartItemId);
+    const cartItemData = {
+        id: cartItemId,
+        carId: car.id,
+        quantity: 1,
+        ...car // Storing car details directly in cart for easy display
+    };
+    
+    // Using non-blocking update
+    addDocumentNonBlocking(collection(firestore, `users/${user.uid}/cartItems`), cartItemData);
+
+    toast({
+      title: 'Added to Cart',
+      description: `${car.make} ${car.model} has been added to your cart.`,
+      action: (
+        <Button variant="outline" size="sm" onClick={() => router.push('/cart')}>
+            View Cart
+        </Button>
+      )
+    });
+  };
+
+
   return (
     <div className="container py-12">
       <div className="mb-8 text-center">
@@ -96,7 +143,7 @@ export default function InventoryPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
         {isLoading && Array.from({ length: 8 }).map((_, i) => <CarCardSkeleton key={i} />)}
         {!isLoading && displayCars.map((car) => (
-          <CarCard key={car.id} car={car} />
+          <CarCard key={car.id} car={car} onAddToCart={handleAddToCart} />
         ))}
       </div>
       

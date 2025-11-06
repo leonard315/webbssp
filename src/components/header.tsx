@@ -10,15 +10,17 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { Menu, Car, Shield, LogOut } from 'lucide-react';
+import { Menu, Car, Shield, LogOut, ShoppingCart, Badge } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useAuth, useUser } from '@/firebase';
+import { useAuth, useUser, useCollection, useFirestore } from '@/firebase';
 import {
   initiateEmailSignIn,
   initiateEmailSignUp,
 } from '@/firebase/non-blocking-login';
-import { signOut } from 'firebase/auth';
+import { signOut, onAuthStateChanged } from 'firebase/auth';
+import { useMemoFirebase } from '@/firebase/provider';
+import { collection } from 'firebase/firestore';
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -27,9 +29,17 @@ export function Header() {
   const [isMounted, setIsMounted] = useState(false);
   const auth = useAuth();
   const { user } = useUser();
+  const firestore = useFirestore();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  const cartItemsCollection = useMemoFirebase(
+    () => (user ? collection(firestore, `users/${user.uid}/cartItems`) : null),
+    [firestore, user]
+  );
+  const { data: cartItems } = useCollection(cartItemsCollection);
+  const cartItemCount = cartItems?.length || 0;
 
   useEffect(() => {
     setIsMounted(true);
@@ -71,7 +81,6 @@ export function Header() {
     setIsSignInSheetOpen(true);
   };
 
-
   const navLinks = [
     { href: '/inventory', label: 'Inventory' },
     { href: '#', label: 'Trade-in' },
@@ -103,8 +112,20 @@ export function Header() {
 
           {/* Auth buttons and Mobile Menu Trigger */}
           <div className="flex items-center gap-4">
-            {isMounted && (
-              <>
+             {isMounted && (
+               <>
+                <Button variant="ghost" size="icon" asChild>
+                  <Link href="/cart" aria-label="Shopping Cart">
+                    <div className="relative">
+                      <ShoppingCart className="h-5 w-5" />
+                       {cartItemCount > 0 && (
+                        <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">
+                          {cartItemCount}
+                        </Badge>
+                      )}
+                    </div>
+                  </Link>
+                </Button>
                 {user ? (
                   <div className="flex items-center gap-4">
                     <Button variant="ghost" asChild>
@@ -120,7 +141,7 @@ export function Header() {
                   </div>
                 ) : (
                   <>
-                   <Sheet
+                    <Sheet
                       open={isSignInSheetOpen}
                       onOpenChange={setIsSignInSheetOpen}
                     >
@@ -146,7 +167,10 @@ export function Header() {
                             />
                           </div>
                           <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="password" className="text-right">
+                            <Label
+                              htmlFor="password"
+                              className="text-right"
+                            >
                               Password
                             </Label>
                             <Input
@@ -164,7 +188,7 @@ export function Header() {
                           </Button>
                         </div>
                         <div className="mt-4 text-center text-sm">
-                          Don't have an account?{' '}
+                          Don&apos;t have an account?{' '}
                           <Button
                             variant="link"
                             className="p-0 h-auto"
@@ -181,6 +205,9 @@ export function Header() {
                       open={isSignUpSheetOpen}
                       onOpenChange={setIsSignUpSheetOpen}
                     >
+                       <SheetTrigger asChild>
+                         <Button>Sign Up</Button>
+                      </SheetTrigger>
                       <SheetContent side="right">
                         <SheetHeader>
                           <SheetTitle>Create Account</SheetTitle>
@@ -225,7 +252,7 @@ export function Header() {
                         </div>
                         <div className="mt-4 text-center text-sm">
                           Already have an account?{' '}
-                           <Button
+                          <Button
                             variant="link"
                             className="p-0 h-auto"
                             onClick={openSignInSheet}
@@ -296,25 +323,25 @@ export function Header() {
                             </Button>
                           </div>
                         ) : (
-                           <div className="flex flex-col gap-2">
-                              <Button
-                                onClick={() => {
-                                  setIsMobileMenuOpen(false);
-                                  openSignInSheet();
-                                }}
-                              >
-                                Sign In
-                              </Button>
-                               <Button
-                                variant="secondary"
-                                onClick={() => {
-                                  setIsMobileMenuOpen(false);
-                                  openSignUpSheet();
-                                }}
-                              >
-                                Sign Up
-                              </Button>
-                           </div>
+                          <div className="flex flex-col gap-2">
+                            <Button
+                              onClick={() => {
+                                setIsMobileMenuOpen(false);
+                                openSignInSheet();
+                              }}
+                            >
+                              Sign In
+                            </Button>
+                            <Button
+                              variant="secondary"
+                              onClick={() => {
+                                setIsMobileMenuOpen(false);
+                                openSignUpSheet();
+                              }}
+                            >
+                              Sign Up
+                            </Button>
+                          </div>
                         )}
                       </div>
                     </SheetContent>
