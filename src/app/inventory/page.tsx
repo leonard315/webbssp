@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useMemoFirebase } from '@/firebase/provider';
 import { Skeleton } from '@/components/ui/skeleton';
+import { placeholderImages } from '@/lib/placeholder-images';
 
 type Car = {
   id: string;
@@ -69,6 +70,20 @@ export default function InventoryPage() {
   const carsCollection = useMemoFirebase(() => collection(firestore, 'cars'), [firestore]);
   const { data: cars, isLoading } = useCollection<Car>(carsCollection);
 
+  const displayCars = (!isLoading && cars && cars.length > 0) 
+    ? cars 
+    : placeholderImages.map(p => ({
+        id: p.id,
+        make: p.description.split(' ')[0],
+        model: p.description.split(' ').slice(1).join(' '),
+        year: 2023,
+        price: 150000,
+        mileage: 100,
+        color: 'Various',
+        imageUrl: p.imageUrl,
+        description: `Experience the pinnacle of automotive engineering and design. This ${p.description} is a true masterpiece.`
+      }));
+
   return (
     <div className="container py-12">
       <div className="mb-8 text-center">
@@ -80,12 +95,12 @@ export default function InventoryPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
         {isLoading && Array.from({ length: 8 }).map((_, i) => <CarCardSkeleton key={i} />)}
-        {cars?.map((car) => (
+        {!isLoading && displayCars.map((car) => (
           <CarCard key={car.id} car={car} />
         ))}
       </div>
       
-      { !isLoading && cars?.length === 0 && (
+      { !isLoading && displayCars?.length === 0 && (
         <div className="text-center py-16">
             <h2 className="text-2xl font-semibold">Inventory Coming Soon</h2>
             <p className="text-muted-foreground mt-2">We are currently updating our listings. Please check back shortly.</p>
