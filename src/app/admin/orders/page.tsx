@@ -62,14 +62,15 @@ export default function AdminOrdersPage() {
   // Memoize the query to fetch orders for the current user, ordered by date descending
   const ordersQuery = useMemoFirebase(
     () => {
-      if (!user?.uid || !firestore) return null;
+      if (!user || !firestore) return null;
+      // This query now correctly filters orders by the current user's ID.
       return query(
         collection(firestore, 'orders'),
         where('userId', '==', user.uid),
         orderBy('orderDate', 'desc')
       );
     },
-    [firestore, user?.uid]
+    [firestore, user] // Dependencies are correct
   );
 
   const { data: orders, isLoading } = useCollection<Order>(ordersQuery);
