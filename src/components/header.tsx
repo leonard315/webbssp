@@ -32,6 +32,11 @@ export function Header() {
   }, []);
 
   const handleSignIn = () => {
+    if (!email || !password) {
+      // Basic validation to prevent Firebase error
+      console.error("Email and password cannot be empty.");
+      return;
+    }
     initiateEmailSignIn(auth, email, password);
     setIsSignInSheetOpen(false);
     setEmail('');
