@@ -10,7 +10,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { Menu, Car, Shield, LogOut, ShoppingCart, Badge } from 'lucide-react';
+import { Menu, Car, Shield, LogOut, ShoppingCart, Badge as BadgeIcon } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth, useUser, useCollection, useFirestore } from '@/firebase';
@@ -21,6 +21,7 @@ import {
 import { signOut, onAuthStateChanged } from 'firebase/auth';
 import { useMemoFirebase } from '@/firebase/provider';
 import { collection } from 'firebase/firestore';
+import { Badge } from '@/components/ui/badge';
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -83,8 +84,8 @@ export function Header() {
 
   const navLinks = [
     { href: '/inventory', label: 'Inventory' },
-    { href: '#', label: 'Trade-in' },
-    { href: '#', label: 'Financing' },
+    { href: '/admin/orders', label: 'My Orders' },
+    { href: '/about', label: 'About' },
   ];
 
   return (
