@@ -63,6 +63,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.carscoops.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: '4kwallpapers.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

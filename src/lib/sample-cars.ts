@@ -134,7 +134,7 @@ export const sampleCars = [
         price: 220000,
         mileage: 400,
         color: "Stealth Gray",
-        imageUrl: "https://images.unsplash.com/photo-1632556554595-d1541b619232?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        imageUrl: "https://4kwallpapers.com/images/wallpapers/nissan-gt-r-nismo-1920x1200-10197.jpeg",
         description: "The Nissan GT-R Nismo is the pinnacle of the GT-R lineup, offering blistering performance through advanced aerodynamics and a finely-tuned suspension. It's a supercar for the true driving enthusiast.",
         engine: "3.8L Twin-Turbo V6",
         horsepower: 600,
